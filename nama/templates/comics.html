@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+{% include 'navbar.html' %}
+<div id="container" role="main" class="bg">
+    <div id="content" class="NE=a:enw">
+<div style="margin: 69px auto auto auto; width: 1208px; top: -50px; position: relative;">
+    <div class="daily_lst" id="dailyList">
+    <h2 id="ongoing" class="daily_head _type_title" tabindex="-1" data-type="ONGOING">مجموعه‌های در حال پخش</h2>
+    {% for day, comics in comics_by_day.items %}
+    <div class="daily_section _list_{{ day }}" id="section-{{ day }}" data-day="{{ day }}">
+        <h3><a href="#" class="_weekdaySelect NPI=a:{{ day }},g:en_en" data-weekday="{{ day }}">{{ day }}</a></h3>
+        <ul class="daily_card">
+            {% for comic in comics %}
+            <li>
+                <a href="{% url 'comic' comic.id %}" class="daily_card_item NPI=a:list,i={{ comic.id }},r=1,g:en_en">
+                    <img src="{{ comic.image.url }}" width="138" height="138" alt="{{ comic.title }}">
+                    <p class="genre {% if comic.genre == 'فانتزی' %}g_fantasy{% elif comic.genre == 'کمدی' %}g_comedy{% elif comic.genre == 'عاشقانه' %}g_romance{% elif comic.genre == 'اکشن' %}g_action{% elif comic.genre == 'درام' %}g_drama{% elif comic.genre == 'ترسناک' %}g_horror{% elif comic.genre == 'علمی تخیلی' %}g_scifi{% elif comic.genre == 'روزمره' %}g_daily{% elif comic.genre == 'ابرقهرمانانه' %}g_superhero{% elif comic.genre == 'ماورایی' %}g_supernatural{% elif comic.genre == 'رازآلود' %}g_mystery{% elif comic.genre == 'ورزشی' %}g_sport{% elif comic.genre == 'تاریخی' %}g_historical{% endif %}">{{ comic.genre }}</p>
+                    <div class="info">
+                        <p class="subj">{{ comic.title }}</p>
+                    </div>
+                    <p class="grade_area">
+                        <span class="ico_like3"><svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="16px" height="16px" fill="currentColor" x="0px" y="0px" viewBox="0 0 122.88 107.41" style="enable-background:new 0 0 122.88 107.41" xml:space="preserve"><style type="text/css">.st0{fill-rule:evenodd;clip-rule:evenodd;}</style><g><path class="st0" d="M60.83,17.19C68.84,8.84,74.45,1.62,86.79,0.21c23.17-2.66,44.48,21.06,32.78,44.41 c-3.33,6.65-10.11,14.56-17.61,22.32c-8.23,8.52-17.34,16.87-23.72,23.2l-17.4,17.26L46.46,93.56C29.16,76.9,0.95,55.93,0.02,29.95 C-0.63,11.75,13.73,0.09,30.25,0.3C45.01,0.5,51.22,7.84,60.83,17.19L60.83,17.19L60.83,17.19z"/></g></svg></span><span class="grade_num">{% if comic.total_likes %}{{ comic.total_likes }}{% else %} {% endif %}</span>
+                    </p>
+                </a>
+            </li>
+            {% empty %}
+            {% endfor %}
+        </ul>
+    </div>
+    {% endfor %}
+    
+    
+</div>
+</div>
+</div>
+</div>
+{% include 'footer.html' %}
+{% endblock %}

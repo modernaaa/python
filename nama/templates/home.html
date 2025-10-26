@@ -1,0 +1,508 @@
+{% extends 'base.html' %}
+{% block content %}
+{% include 'navbar.html' %}
+<div class="container_main" role="main">
+    <div class="content_main">
+        <div class="main_banner" style='background:url("{% if banner %}{{ banner.image.url }}{% else %} {% endif %}") no-repeat 50% 0;background-size:cover'>
+<div class="main_banner_inner">
+<div class="main_banner_lst">
+    <div class="slider">
+        {% for banner in banners %}
+        <div class="_largeBanner">
+            <span class="pic"><img src="{{ banner.image.url }}" alt="{{ banner.comic.title }}"></span>
+            <a href="{% url 'comic' banner.comic.id %}" class="banner_link">.</a>
+        </div>
+        {% empty %}
+        <p>No banners available.</p>
+        {% endfor %}
+    </div>
+
+    <div class="num" id="mainBannerPagination">
+        {% for banner in banners %}
+        <button type="button" aria-current="false" data-index="{{ forloop.counter }}" aria-label="go to carousel" class="ico_pg2">
+            <span class="blind">{{ forloop.counter }}</span>
+        </button>
+        {% endfor %}
+    </div>
+</div>
+
+    
+    
+    
+</div>
+        </div>
+        <div class="main_daily_wrap NE=a:hdy" id="weekdayList">
+            <div class="daily_tab_wrap">
+                <div class="daily_tab_inner">
+                <ul class="daily_tab" id="dailyTab" role="tablist">
+                    <li role="presentation">
+                        <button type="button" role="tab" aria-selected="false" data-weekday="شنبه" aria-controls="daily_tab_panel0" class="button _btn_daily NPI=a:mon,g:en_en">شنبه</button>
+                    </li>
+                    <li role="presentation">
+                        <button type="button" role="tab" aria-selected="false" data-weekday="یکشنبه" aria-controls="daily_tab_panel0" class="button _btn_daily NPI=a:mon,g:en_en">یکشنبه</button>
+                    </li>
+                    <li role="presentation">
+                        <button type="button" role="tab" aria-selected="false" data-weekday="دوشنبه" aria-controls="daily_tab_panel0" class="button _btn_daily NPI=a:mon,g:en_en">دوشنبه</button>
+                    </li>
+                    <li role="presentation">
+                        <button type="button" role="tab" aria-selected="false" data-weekday="سه‌شنبه" aria-controls="daily_tab_panel0" class="button _btn_daily NPI=a:mon,g:en_en">سه‌شنبه</button>
+                    </li>
+                    <li role="presentation">
+                        <button type="button" role="tab" aria-selected="false" data-weekday="چهارشنبه" aria-controls="daily_tab_panel0" class="button _btn_daily NPI=a:mon,g:en_en">چهارشنبه</button>
+                    </li>
+                    <li role="presentation">
+                        <button type="button" role="tab" aria-selected="false" data-weekday="پنج‌شنبه" aria-controls="daily_tab_panel0" class="button _btn_daily NPI=a:mon,g:en_en">پنج‌شنبه</button>
+                    </li>
+                    <li role="presentation">
+                        <button type="button" role="tab" aria-selected="false" data-weekday="جمعه" aria-controls="daily_tab_panel0" class="button _btn_daily NPI=a:mon,g:en_en">جمعه</button>
+                    </li>
+                </ul>
+                <span class="bar"></span>
+                <a href="{% url 'comics' %}" class="btn_more">
+                    بیشتر</a>
+                </div>
+            </div>
+            <ul id="daily_tab_panel0" class="card_lst">
+                {% for comic in daily %}
+                <li data-day="{{ comic.comic.day_of_week }}">
+                    <a href="{% url 'comic' comic.comic.id %}" class="card_item NPI=a:list,i:2135,r:1,g:en_en" data-title-unsuitable-for-children="false" data-title-unsuitable-for-children-skin="harmful_white_skin1">
+                    <div class="card_flipper">
+                        <div class="card_front">
+                            <img src="{{ comic.image.url }}" width="210" height="210" alt="">
+                            <div class="info_daily">
+                                <h3 class="subj">{{ comic.comic.title }}</h3>
+                                <p class="grade_area">
+                                    <span class="ico_like3"><svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="16px" height="16px" fill="currentColor" x="0px" y="0px" viewBox="0 0 122.88 107.41" style="enable-background:new 0 0 122.88 107.41" xml:space="preserve"><style type="text/css">.st0{fill-rule:evenodd;clip-rule:evenodd;}</style><g><path class="st0" d="M60.83,17.19C68.84,8.84,74.45,1.62,86.79,0.21c23.17-2.66,44.48,21.06,32.78,44.41 c-3.33,6.65-10.11,14.56-17.61,22.32c-8.23,8.52-17.34,16.87-23.72,23.2l-17.4,17.26L46.46,93.56C29.16,76.9,0.95,55.93,0.02,29.95 C-0.63,11.75,13.73,0.09,30.25,0.3C45.01,0.5,51.22,7.84,60.83,17.19L60.83,17.19L60.83,17.19z"/></g></svg></span><span class="grade_num">{% if comic.comic.total_likes %}{{ comic.comic.total_likes }}{% else %} {% endif %}</span>
+                                </p>
+                                <p class="icon_area"></p>
+                            </div>
+                            <span class="genre {% if comic.comic.genre == 'فانتزی' %}g_fantasy{% elif comic.comic.genre == 'کمدی' %}g_comedy{% elif comic.comic.genre == 'عاشقانه' %}g_romance{% elif comic.comic.genre == 'اکشن' %}g_action{% elif comic.comic.genre == 'درام' %}g_drama{% elif comic.comic.genre == 'ترسناک' %}g_horror{% elif comic.comic.genre == 'علمی تخیلی' %}g_scifi{% elif comic.comic.genre == 'روزمره' %}g_daily{% elif comic.comic.genre == 'ابرقهرمانانه' %}g_superhero{% elif comic.comic.genre == 'ماورایی' %}g_supernatural{% elif comic.genre == 'رازآلود' %}g_mystery{% elif comic.comic.genre == 'ورزشی' %}g_sport{% elif comic.comic.genre == 'تاریخی' %}g_historical{% endif %}">{{ comic.comic.genre }}</span>
+                        </div>
+                        
+                        <div class="card_back {% if comic.comic.genre == 'فانتزی' %}g_fantasy{% elif comic.comic.genre == 'کمدی' %}g_comedy{% elif comic.comic.genre == 'عاشقانه' %}g_romance{% elif comic.comic.genre == 'اکشن' %}g_action{% elif comic.comic.genre == 'درام' %}g_drama{% elif comic.comic.genre == 'ترسناک' %}g_horror{% elif comic.comic.genre == 'علمی تخیلی' %}g_scifi{% elif comic.comic.genre == 'روزمره' %}g_daily{% elif comic.comic.genre == 'ابرقهرمانانه' %}g_superhero{% elif comic.comic.genre == 'ماورایی' %}g_supernatural{% elif comic.genre == 'رازآلود' %}g_mystery{% elif comic.comic.genre == 'ورزشی' %}g_sport{% elif comic.comic.genre == 'تاریخی' %}g_historical{% endif %}">
+                            <div class="info_daily">
+                                <h3 class="subj">{{ comic.comic.title }}</h3>
+                                <p class="line"></p>
+                                <p class="summary_daily">{{ comic.comic.description|truncatewords:20 }}</p>
+                            </div>
+                        </div>
+                    </div>
+            </a></li>
+            {% endfor %}
+            <!-- <li class="card_multi">
+                <a href="https://www.webtoons.com/en/fantasy/my-inlaws-are-obsessed-with-me/list?title_no=3918" class="card_item NPI=a:list,i:3918,r:2,g:en_en" data-title-unsuitable-for-children="false" data-title-unsuitable-for-children-skin="harmful_black_skin1">
+                    <div class="card_flipper">
+                        <div class="card_front">
+                            <img src="https://webtoon-phinf.pstatic.net/20220209_19/16443904661757ErkS_JPEG/0MyInlawsAreObsessedWithMe_desktop_promobanner.jpg?type=q90" width="435" height="210" alt="">
+                            <div class="info">
+                                <div class="ellipsis_wrap">
+                                    <p class="subj">My In-Laws are Obsessed with Me </p>
+                                    <p class="summary">Pereshati Jahardt is a count's daughter who got remarried after her mother’s passing. When her father died, he left her all his fortune. Then, Pereshati's greedy stepmother and stepsister conspire with Pereshati's lover to kill her. However, under mysterious circumstances, Pereshati is brought back to life and travels back in time before her murder. To buy some time before getting her revenge, Pereshati visits the handsome yet notorious grand duke, Therdeo Lapileon, to marry him. During her visit, she uncovers a horrifying secret of his family. How will Pereshati deal with it? Will she be able to take her revenge?</p>
+                                </div>
+                                <p class="grade_area"><span class="ico_like3">like</span><em class="grade_num">13.6M</em></p>
+                                <p class="icon_area"><span class="txt_ico_up">UP</span></p>
+                            </div>
+                            <span class="genre g_fantasy">Fantasy</span>
+                        </div>
+                        
+                        <div class="card_back g_fantasy">
+                            <div class="info">
+                                <p class="subj">My In-Laws are Obsessed with Me </p>
+                                <p class="author">seungu / Han Yoon seol</p>
+                                <p class="line"></p>
+                                <p class="summary">Pereshati Jahardt is a count's daughter who got remarried after her mother’s passing. When her father died, he left her all his fortune. Then, Pereshati's greedy stepmother and stepsister conspire with Pereshati's lover to kill her. However, under mysterious circumstances, Pereshati is brought back to life and travels back in time before her ...</p>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </li> -->
+            </ul>
+        </div>
+
+        <div class="main_hotnew_wrap NE=a:hnn" id="hotAndNew" data-item-count="8">
+            <div class="main_hotnew">
+                <h2>تازه های نما</h2>
+                <div id="rolling" role="complementary" class="main_hotnew_rolling" style="height: 225px;">
+                    <div class="eg-flick-viewport" style="position: relative; z-index: 2000; overflow: hidden; min-height: 100%; width: 100%; touch-action: pan-y; user-select: none; height: 225px;">
+                        <div class="eg-flick-camera" style="width: 100%; height: 100%; will-change: transform; transform: translate3d(0px, 0px, 0px);">
+                            <div class="_hotAndNewSection eg-flick-panel">
+                                <ul class="card_lst">
+                                    {% for comic in first_slide_single %}
+                                    <li>
+                                        <a href="{% url 'comic' comic.comic.id %}" class="card_item NPI=a:list,i:2135,r:1,g:en_en">
+                                            <div class="card_flipper">
+                                                <div class="card_front">
+                                                    <img src="{{ comic.image.url }}" width="210" height="210" alt="">
+                                                    <div class="info_daily">
+                                                        <h3 class="subj">{{ comic.comic.title }}</h3>
+                                                        <p class="grade_area">
+                                                            <span class="ico_like3"><svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="16px" height="16px" fill="currentColor" x="0px" y="0px" viewBox="0 0 122.88 107.41" style="enable-background:new 0 0 122.88 107.41" xml:space="preserve"><style type="text/css">.st0{fill-rule:evenodd;clip-rule:evenodd;}</style><g><path class="st0" d="M60.83,17.19C68.84,8.84,74.45,1.62,86.79,0.21c23.17-2.66,44.48,21.06,32.78,44.41 c-3.33,6.65-10.11,14.56-17.61,22.32c-8.23,8.52-17.34,16.87-23.72,23.2l-17.4,17.26L46.46,93.56C29.16,76.9,0.95,55.93,0.02,29.95 C-0.63,11.75,13.73,0.09,30.25,0.3C45.01,0.5,51.22,7.84,60.83,17.19L60.83,17.19L60.83,17.19z"/></g></svg></span><span class="grade_num">{% if comic.comic.total_likes %}{{ comic.comic.total_likes }}{% else %} {% endif %}</span>
+                                                </p>
+                                                <p class="icon_area"></p>
+                                            </div>
+                                            <span class="genre {% if comic.comic.genre == 'فانتزی' %}g_fantasy{% elif comic.comic.genre == 'کمدی' %}g_comedy{% elif comic.comic.genre == 'عاشقانه' %}g_romance{% elif comic.comic.genre == 'اکشن' %}g_action{% elif comic.comic.genre == 'درام' %}g_drama{% elif comic.comic.genre == 'ترسناک' %}g_horror{% elif comic.comic.genre == 'علمی تخیلی' %}g_scifi{% elif comic.comic.genre == 'روزمره' %}g_daily{% elif comic.comic.genre == 'ابرقهرمانانه' %}g_superhero{% elif comic.comic.genre == 'ماورایی' %}g_supernatural{% elif comic.genre == 'رازآلود' %}g_mystery{% elif comic.comic.genre == 'ورزشی' %}g_sport{% elif comic.comic.genre == 'تاریخی' %}g_historical{% endif %}">{{ comic.comic.genre }}</span>
+                                        </div>
+                                        
+                                        <div class="card_back {% if comic.comic.genre == 'فانتزی' %}g_fantasy{% elif comic.comic.genre == 'کمدی' %}g_comedy{% elif comic.comic.genre == 'عاشقانه' %}g_romance{% elif comic.comic.genre == 'اکشن' %}g_action{% elif comic.comic.genre == 'درام' %}g_drama{% elif comic.comic.genre == 'ترسناک' %}g_horror{% elif comic.comic.genre == 'علمی تخیلی' %}g_scifi{% elif comic.comic.genre == 'روزمره' %}g_daily{% elif comic.comic.genre == 'ابرقهرمانانه' %}g_superhero{% elif comic.comic.genre == 'ماورایی' %}g_supernatural{% elif comic.genre == 'رازآلود' %}g_mystery{% elif comic.comic.genre == 'ورزشی' %}g_sport{% elif comic.comic.genre == 'تاریخی' %}g_historical{% endif %}">
+                                            <div class="info_daily">
+                                                <h3 class="subj">{{ comic.comic.title }}</h3>
+                                                <p class="line"></p>
+                                                <p class="summary_daily">{{ comic.comic.description|truncatewords:20 }}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                            </a></li>
+                            {% endfor %}
+                            {% for comic in first_slide_multi %}
+                            <li class="card_multi">
+                                <a href="{% url 'comic' comic.comic.id %}" class="card_item NPI=a:list,i:7124,g:en_en">
+                                    <div class="card_flipper">
+                                        <div class="card_front">
+                                            <img src="{{ comic.image.url }}" width="435" height="210" alt="">
+                                            <div class="info_daily">
+                                                <div class="ellipsis_wrap">
+                                                    <h3 class="subj">{{ comic.comic.title }}</h3>
+                                                    <p class="summary_daily">{{ comic.comic.description|truncatewords:25 }}</p>
+                                                    <p class="grade_area">
+                                                        <span class="ico_like3"><svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="16px" height="16px" fill="currentColor" x="0px" y="0px" viewBox="0 0 122.88 107.41" style="enable-background:new 0 0 122.88 107.41" xml:space="preserve"><style type="text/css">.st0{fill-rule:evenodd;clip-rule:evenodd;}</style><g><path class="st0" d="M60.83,17.19C68.84,8.84,74.45,1.62,86.79,0.21c23.17-2.66,44.48,21.06,32.78,44.41 c-3.33,6.65-10.11,14.56-17.61,22.32c-8.23,8.52-17.34,16.87-23.72,23.2l-17.4,17.26L46.46,93.56C29.16,76.9,0.95,55.93,0.02,29.95 C-0.63,11.75,13.73,0.09,30.25,0.3C45.01,0.5,51.22,7.84,60.83,17.19L60.83,17.19L60.83,17.19z"/></g></svg></span><span class="grade_num">{% if comic.comic.total_likes %}{{ comic.comic.total_likes }}{% else %} {% endif %}</span>
+                                                    </p>
+                                                    <p class="icon_area"><span class="txt_ico_new">تازه</span></p>
+                                                </div>
+                                                <span class="genre {% if comic.comic.genre == 'فانتزی' %}g_fantasy{% elif comic.comic.genre == 'کمدی' %}g_comedy{% elif comic.comic.genre == 'عاشقانه' %}g_romance{% elif comic.comic.genre == 'اکشن' %}g_action{% elif comic.comic.genre == 'درام' %}g_drama{% elif comic.comic.genre == 'ترسناک' %}g_horror{% elif comic.comic.genre == 'علمی تخیلی' %}g_scifi{% elif comic.comic.genre == 'روزمره' %}g_daily{% elif comic.comic.genre == 'ابرقهرمانانه' %}g_superhero{% elif comic.comic.genre == 'ماورایی' %}g_supernatural{% elif comic.genre == 'رازآلود' %}g_mystery{% elif comic.comic.genre == 'ورزشی' %}g_sport{% elif comic.comic.genre == 'تاریخی' %}g_historical{% endif %}">{{ comic.comic.genre }}</span>
+                                            </div>
+
+                                        </div>
+                                        <div class="card_back {% if comic.comic.genre == 'فانتزی' %}g_fantasy{% elif comic.comic.genre == 'کمدی' %}g_comedy{% elif comic.comic.genre == 'عاشقانه' %}g_romance{% elif comic.comic.genre == 'اکشن' %}g_action{% elif comic.comic.genre == 'درام' %}g_drama{% elif comic.comic.genre == 'ترسناک' %}g_horror{% elif comic.comic.genre == 'علمی تخیلی' %}g_scifi{% elif comic.comic.genre == 'روزمره' %}g_daily{% elif comic.comic.genre == 'ابرقهرمانانه' %}g_superhero{% elif comic.comic.genre == 'ماورایی' %}g_supernatural{% elif comic.genre == 'رازآلود' %}g_mystery{% elif comic.comic.genre == 'ورزشی' %}g_sport{% elif comic.comic.genre == 'تاریخی' %}g_historical{% endif %}">
+                                            <div class="info_daily">
+                                                <h3 class="subj">{{ comic.comic.title }}</h3>
+                                                <p class="line"></p>
+                                                <p class="summary_daily">{{ comic.comic.description|truncatewords:20 }}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    </a>
+                                </li>
+                                {% endfor %}
+                            </ul>
+                            
+                        </div>
+                        <div class="_hotAndNewSection eg-flick-panel">
+                            <ul class="card_lst">
+                                {% for comic in second_slide_single %}
+                                <li>
+                                    <a href="{% url 'comic' comic.comic.id %}" class="card_item NPI=a:list,i:2135,r:1,g:en_en">
+                                        <div class="card_flipper">
+                                            <div class="card_front">
+                                                <img src="{{ comic.image.url }}" width="210" height="210" alt="">
+                                                <div class="info_daily">
+                                                    <h3 class="subj">{{ comic.comic.title }}</h3>
+                                                    <p class="grade_area">
+                                                        <span class="ico_like3"><svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="16px" height="16px" fill="currentColor" x="0px" y="0px" viewBox="0 0 122.88 107.41" style="enable-background:new 0 0 122.88 107.41" xml:space="preserve"><style type="text/css">.st0{fill-rule:evenodd;clip-rule:evenodd;}</style><g><path class="st0" d="M60.83,17.19C68.84,8.84,74.45,1.62,86.79,0.21c23.17-2.66,44.48,21.06,32.78,44.41 c-3.33,6.65-10.11,14.56-17.61,22.32c-8.23,8.52-17.34,16.87-23.72,23.2l-17.4,17.26L46.46,93.56C29.16,76.9,0.95,55.93,0.02,29.95 C-0.63,11.75,13.73,0.09,30.25,0.3C45.01,0.5,51.22,7.84,60.83,17.19L60.83,17.19L60.83,17.19z"/></g></svg></span><span class="grade_num">{% if comic.comic.total_likes %}{{ comic.comic.total_likes }}{% else %} {% endif %}</span>
+                                            </p>
+                                            <p class="icon_area"></p>
+                                        </div>
+                                        <span class="genre {% if comic.comic.genre == 'فانتزی' %}g_fantasy{% elif comic.comic.genre == 'کمدی' %}g_comedy{% elif comic.comic.genre == 'عاشقانه' %}g_romance{% elif comic.comic.genre == 'اکشن' %}g_action{% elif comic.comic.genre == 'درام' %}g_drama{% elif comic.comic.genre == 'ترسناک' %}g_horror{% elif comic.comic.genre == 'علمی تخیلی' %}g_scifi{% elif comic.comic.genre == 'روزمره' %}g_daily{% elif comic.comic.genre == 'ابرقهرمانانه' %}g_superhero{% elif comic.comic.genre == 'ماورایی' %}g_supernatural{% elif comic.genre == 'رازآلود' %}g_mystery{% elif comic.comic.genre == 'ورزشی' %}g_sport{% elif comic.comic.genre == 'تاریخی' %}g_historical{% endif %}">{{ comic.comic.genre }}</span>
+                                    </div>
+                                    
+                                    <div class="card_back {% if comic.comic.genre == 'فانتزی' %}g_fantasy{% elif comic.comic.genre == 'کمدی' %}g_comedy{% elif comic.comic.genre == 'عاشقانه' %}g_romance{% elif comic.comic.genre == 'اکشن' %}g_action{% elif comic.comic.genre == 'درام' %}g_drama{% elif comic.comic.genre == 'ترسناک' %}g_horror{% elif comic.comic.genre == 'علمی تخیلی' %}g_scifi{% elif comic.comic.genre == 'روزمره' %}g_daily{% elif comic.comic.genre == 'ابرقهرمانانه' %}g_superhero{% elif comic.comic.genre == 'ماورایی' %}g_supernatural{% elif comic.genre == 'رازآلود' %}g_mystery{% elif comic.comic.genre == 'ورزشی' %}g_sport{% elif comic.comic.genre == 'تاریخی' %}g_historical{% endif %}">
+                                        <div class="info_daily">
+                                            <h3 class="subj">{{ comic.comic.title }}</h3>
+                                            <p class="line"></p>
+                                            <p class="summary_daily">{{ comic.comic.description|truncatewords:20 }}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                        </a></li>
+                        {% endfor %}
+                        {% for comic in second_slide_multi %}
+                        <li class="card_multi">
+                            <a href="{% url 'comic' comic.comic.id %}" class="card_item NPI=a:list,i:7124,g:en_en">
+                                <div class="card_flipper">
+                                    <div class="card_front">
+                                        <img src="{{ comic.image.url }}" width="435" height="210" alt="">
+                                        <div class="info_daily">
+                                            <div class="ellipsis_wrap">
+                                                <h3 class="subj">{{ comic.comic.title }}</h3>
+                                                <p class="summary_daily">{{ comic.comic.description|truncatewords:25 }}</p>
+                                                <p class="grade_area">
+                                                    <span class="ico_like3"><svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="16px" height="16px" fill="currentColor" x="0px" y="0px" viewBox="0 0 122.88 107.41" style="enable-background:new 0 0 122.88 107.41" xml:space="preserve"><style type="text/css">.st0{fill-rule:evenodd;clip-rule:evenodd;}</style><g><path class="st0" d="M60.83,17.19C68.84,8.84,74.45,1.62,86.79,0.21c23.17-2.66,44.48,21.06,32.78,44.41 c-3.33,6.65-10.11,14.56-17.61,22.32c-8.23,8.52-17.34,16.87-23.72,23.2l-17.4,17.26L46.46,93.56C29.16,76.9,0.95,55.93,0.02,29.95 C-0.63,11.75,13.73,0.09,30.25,0.3C45.01,0.5,51.22,7.84,60.83,17.19L60.83,17.19L60.83,17.19z"/></g></svg></span><span class="grade_num">{% if comic.comic.total_likes %}{{ comic.comic.total_likes }}{% else %} {% endif %}</span>
+                                                </p>
+                                                <p class="icon_area"><span class="txt_ico_new">تازه</span></p>
+                                            </div>
+                                            <span class="genre {% if comic.comic.genre == 'فانتزی' %}g_fantasy{% elif comic.comic.genre == 'کمدی' %}g_comedy{% elif comic.comic.genre == 'عاشقانه' %}g_romance{% elif comic.comic.genre == 'اکشن' %}g_action{% elif comic.comic.genre == 'درام' %}g_drama{% elif comic.comic.genre == 'ترسناک' %}g_horror{% elif comic.comic.genre == 'علمی تخیلی' %}g_scifi{% elif comic.comic.genre == 'روزمره' %}g_daily{% elif comic.comic.genre == 'ابرقهرمانانه' %}g_superhero{% elif comic.comic.genre == 'ماورایی' %}g_supernatural{% elif comic.genre == 'رازآلود' %}g_mystery{% elif comic.comic.genre == 'ورزشی' %}g_sport{% elif comic.comic.genre == 'تاریخی' %}g_historical{% endif %}">{{ comic.comic.genre }}</span>
+                                        </div>
+
+                                    </div>
+                                    <div class="card_back {% if comic.comic.genre == 'فانتزی' %}g_fantasy{% elif comic.comic.genre == 'کمدی' %}g_comedy{% elif comic.comic.genre == 'عاشقانه' %}g_romance{% elif comic.comic.genre == 'اکشن' %}g_action{% elif comic.comic.genre == 'درام' %}g_drama{% elif comic.comic.genre == 'ترسناک' %}g_horror{% elif comic.comic.genre == 'علمی تخیلی' %}g_scifi{% elif comic.comic.genre == 'روزمره' %}g_daily{% elif comic.comic.genre == 'ابرقهرمانانه' %}g_superhero{% elif comic.comic.genre == 'ماورایی' %}g_supernatural{% elif comic.genre == 'رازآلود' %}g_mystery{% elif comic.comic.genre == 'ورزشی' %}g_sport{% elif comic.comic.genre == 'تاریخی' %}g_historical{% endif %}">
+                                        <div class="info_daily">
+                                            <h3 class="subj">{{ comic.comic.title }}</h3>
+                                            <p class="line"></p>
+                                            <p class="summary_daily">{{ comic.comic.description|truncatewords:20 }}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                </a>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                        
+                    </div>
+                        
+                    </div>
+
+                </div> 
+
+
+            </div>
+                <div class="paging">
+                    <button type="button" class="ico_prev _prevBtn NPI=a:page,g:en_en"><svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="27" height="27" fill="currentColor" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 298 511.93"><path fill-rule="nonzero" d="M70.77 499.85c-16.24 16.17-42.53 16.09-58.69-.15-16.17-16.25-16.09-42.54.15-58.7l185.5-185.03L12.23 70.93c-16.24-16.16-16.32-42.45-.15-58.7 16.16-16.24 42.45-16.32 58.69-.15l215.15 214.61c16.17 16.25 16.09 42.54-.15 58.7l-215 214.46z"/></svg></button>
+                    <div class="num" id="hotAndNewPagination"></div>
+                    <button type="button" class="ico_next _nextBtn NPI=a:page,g:en_en"><svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="27" height="27" fill="currentColor" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 298 511.93"><path fill-rule="nonzero" d="M285.77 441c16.24 16.17 16.32 42.46.15 58.7-16.16 16.24-42.45 16.32-58.69.16l-215-214.47c-16.24-16.16-16.32-42.45-.15-58.69L227.23 12.08c16.24-16.17 42.53-16.09 58.69.15 16.17 16.24 16.09 42.54-.15 58.7l-185.5 185.04L285.77 441z"/></svg></button>
+                </div>
+        </div>
+    </div>
+
+    <div class="main_genre_wrap NE=a:hgn">
+        <div class="main_genre">
+            <h2><a class="NPI=a:genre,g:en_en">ژانرها<span class="ico_arr1"><svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="16" height="16" fill="currentColor" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 298 511.93"><path fill-rule="nonzero" d="M285.77 441c16.24 16.17 16.32 42.46.15 58.7-16.16 16.24-42.45 16.32-58.69.16l-215-214.47c-16.24-16.16-16.32-42.45-.15-58.69L227.23 12.08c16.24-16.17 42.53-16.09 58.69.15 16.17 16.24 16.09 42.54-.15 58.7l-185.5 185.04L285.77 441z"/></svg></span></a></h2>
+            <ul class="card_lst on" id="favoriteGenreTitleList">
+                <li>
+                    <a class="card_item card_genre">
+                        <div class="card_back g_comedy">
+                            <div class="info_daily genre">
+                                <strong>کمدی<em class="ico_arr8"><svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="16" height="16" fill="currentColor" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 298 511.93"><path fill-rule="nonzero" d="M285.77 441c16.24 16.17 16.32 42.46.15 58.7-16.16 16.24-42.45 16.32-58.69.16l-215-214.47c-16.24-16.16-16.32-42.45-.15-58.69L227.23 12.08c16.24-16.17 42.53-16.09 58.69.15 16.17 16.24 16.09 42.54-.15 58.7l-185.5 185.04L285.77 441z"/></svg></em></strong>
+                                <p class="dsc">نغمه خنده‌ها در آوای زندگی.</p>
+                            </div>
+                        </div>
+                    </a>
+                </li>
+                {% for comic in comedy_comics %}
+                <li>
+                    
+                    <a href="{% url 'comic' comic.id %}" class="card_item NPI=a:list,i:3920,g:en_en" data-title-unsuitable-for-children="false" data-title-unsuitable-for-children-skin="harmful_white_skin1">
+                    <div class="card_flipper">
+                        <div class="card_front">
+                            <img src="{{ comic.image.url }}" width="210" height="210" alt="{{ comic.title }}">
+                            <div class="info_daily">
+                                <h3 class="subj">{{ comic.title }}</h3>
+                                <p class="grade_area">
+                                    <span class="ico_like3"><svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="16px" height="16px" fill="currentColor" x="0px" y="0px" viewBox="0 0 122.88 107.41" style="enable-background:new 0 0 122.88 107.41" xml:space="preserve"><style type="text/css">.st0{fill-rule:evenodd;clip-rule:evenodd;}</style><g><path class="st0" d="M60.83,17.19C68.84,8.84,74.45,1.62,86.79,0.21c23.17-2.66,44.48,21.06,32.78,44.41 c-3.33,6.65-10.11,14.56-17.61,22.32c-8.23,8.52-17.34,16.87-23.72,23.2l-17.4,17.26L46.46,93.56C29.16,76.9,0.95,55.93,0.02,29.95 C-0.63,11.75,13.73,0.09,30.25,0.3C45.01,0.5,51.22,7.84,60.83,17.19L60.83,17.19L60.83,17.19z"/></g></svg></span><span class="grade_num">{% if comic.total_likes %}{{ comic.total_likes }}{% else %} {% endif %}</span>
+                                </p>
+                                <p class="icon_area">
+                                </p>
+                            </div>
+                        </div>
+                        <div class="card_back {% if comic.genre == 'فانتزی' %}g_fantasy{% elif comic.genre == 'کمدی' %}g_comedy{% elif comic.genre == 'عاشقانه' %}g_romance{% elif comic.genre == 'اکشن' %}g_action{% elif comic.genre == 'درام' %}g_drama{% elif comic.genre == 'ترسناک' %}g_horror{% elif comic.genre == 'علمی تخیلی' %}g_scifi{% elif comic.genre == 'روزمره' %}g_daily{% elif comic.genre == 'ابرقهرمانانه' %}g_superhero{% elif comic.genre == 'ماورایی' %}g_supernatural{% elif comic.genre == 'رازآلود' %}g_mystery{% elif comic.genre == 'ورزشی' %}g_sport{% elif comic.genre == 'تاریخی' %}g_historical{% endif %}">
+                            <div class="info_daily">
+                                <h3 class="subj">{{ comic.title }}</h3>
+                                <p class="line"></p>
+                                <p class="summary_daily">{{ comic.description|truncatewords:25 }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+                
+            </li>
+            {% endfor %}
+                <li>
+                    <a class="card_item card_genre">
+                        <div class="card_back g_fantasy">
+                            <div class="info_daily genre">
+                                <strong>فانتزی<em class="ico_arr8"><svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="16" height="16" fill="currentColor" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 298 511.93"><path fill-rule="nonzero" d="M285.77 441c16.24 16.17 16.32 42.46.15 58.7-16.16 16.24-42.45 16.32-58.69.16l-215-214.47c-16.24-16.16-16.32-42.45-.15-58.69L227.23 12.08c16.24-16.17 42.53-16.09 58.69.15 16.17 16.24 16.09 42.54-.15 58.7l-185.5 185.04L285.77 441z"/></svg></em></strong>
+                                <p class="dsc"> پرواز خیال در آسمان‌ افسانه ها.</p>
+                            </div>
+                        </div>
+                    </a>
+                </li>
+                {% for comic in fantasy_comics %}
+                <li>
+                    
+                    <a href="{% url 'comic' comic.id %}" class="card_item NPI=a:list,i:3920,g:en_en" data-title-unsuitable-for-children="false" data-title-unsuitable-for-children-skin="harmful_white_skin1">
+                    <div class="card_flipper">
+                        <div class="card_front">
+                            <img src="{{ comic.image.url }}" width="210" height="210" alt="{{ comic.title }}">
+                            <div class="info_daily">
+                                <h3 class="subj">{{ comic.title }}</h3>
+                                <p class="grade_area">
+                                    <span class="ico_like3"><svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="16px" height="16px" fill="currentColor" x="0px" y="0px" viewBox="0 0 122.88 107.41" style="enable-background:new 0 0 122.88 107.41" xml:space="preserve"><style type="text/css">.st0{fill-rule:evenodd;clip-rule:evenodd;}</style><g><path class="st0" d="M60.83,17.19C68.84,8.84,74.45,1.62,86.79,0.21c23.17-2.66,44.48,21.06,32.78,44.41 c-3.33,6.65-10.11,14.56-17.61,22.32c-8.23,8.52-17.34,16.87-23.72,23.2l-17.4,17.26L46.46,93.56C29.16,76.9,0.95,55.93,0.02,29.95 C-0.63,11.75,13.73,0.09,30.25,0.3C45.01,0.5,51.22,7.84,60.83,17.19L60.83,17.19L60.83,17.19z"/></g></svg></span><span class="grade_num">{% if comic.total_likes %}{{ comic.total_likes }}{% else %} {% endif %}</span>
+                                </p>
+                                <p class="icon_area">
+                                </p>
+                            </div>
+                        </div>
+                        <div class="card_back {% if comic.genre == 'فانتزی' %}g_fantasy{% elif comic.genre == 'کمدی' %}g_comedy{% elif comic.genre == 'عاشقانه' %}g_romance{% elif comic.genre == 'اکشن' %}g_action{% elif comic.genre == 'درام' %}g_drama{% elif comic.genre == 'ترسناک' %}g_horror{% elif comic.genre == 'علمی تخیلی' %}g_scifi{% elif comic.genre == 'روزمره' %}g_daily{% endif %}">
+                            <div class="info_daily">
+                                <h3 class="subj">{{ comic.title }}</h3>
+                                <p class="line"></p>
+                                <p class="summary_daily">{{ comic.description|truncatewords:25 }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+                
+            </li>
+            {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <div class="ranking_lst main">
+        <div class="left_area">
+            <div id="newTitleRanking" class="NE=a:hnt">
+                <div class="title_area">
+                    <h2>
+                        <a class="_rankingMoveBtn NPI=a:more,g:en_en">
+                            تازه و پرطرفدار
+                        </a>
+                        <em class="ico_arr1">
+                            <svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="16" height="16" fill="currentColor" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 298 511.93">
+                                <path fill-rule="nonzero" d="M285.77 441c16.24 16.17 16.32 42.46.15 58.7-16.16 16.24-42.45 16.32-58.69.16l-215-214.47c-16.24-16.16-16.32-42.45-.15-58.69L227.23 12.08c16.24-16.17 42.53-16.09 58.69.15 16.17 16.24 16.09 42.54-.15 58.7l-185.5 185.04L285.77 441z"/>
+                            </svg>
+                        </em>
+                    </h2>
+                </div>
+                <ul class="lst_type1 _titleListArea">
+                    {% for comic in new_comics %}
+                        <li>
+                            <a href="{% url 'comic' comic.id %}" class="NPI=a:list,i:{{ comic.id }},r:{{ forloop.counter }},g:en_en">
+                                <div class="pic_area">
+                                    <img src="{{ comic.image.url }}" alt="{{ comic.title }}" width="80" height="80">
+                                </div>
+                                <span class="num_area">
+                                    <span class="blind">ranking</span>
+                                    <span class="ico_n1">{{ forloop.counter }}</span>
+                                </span>
+                                <div class="info_area">
+                                    <p class="genre">{{ comic.genre }}</p>
+                                    <p class="subj">{{ comic.title }}</p>
+                                </div>
+                            </a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+        
+
+
+
+
+        <div class="right_area">
+            <div id="genreRanking" class="NE=a:hgt">
+                <div class="title_area">
+                    <h2>
+                        <a class="_rankingMoveBtn NPI=a:more,g:en_en" data-ranking-component-type="WEBTOON_GENRE_RANKING">
+                            بر اساس ژانر 
+                        </a>
+                        <em class="ico_arr1">
+                            <svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="16" height="16" fill="currentColor" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 298 511.93">
+                                <path fill-rule="nonzero" d="M285.77 441c16.24 16.17 16.32 42.46.15 58.7-16.16 16.24-42.45 16.32-58.69.16l-215-214.47c-16.24-16.16-16.32-42.45-.15-58.69L227.23 12.08c16.24-16.17 42.53-16.09 58.69.15 16.17 16.24 16.09 42.54-.15 58.7l-185.5 185.04L285.77 441z"/>
+                            </svg>
+                        </em>
+                    </h2>
+                    <div class="sort_area _filterArea">
+                        <button type="button" class="checked NPI=a:sort,g:en_en" aria-expanded="false" title="change" id="genreButton">
+                            {{ selected_genre_display }}<span class="ico_chk"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 512 459.53"><path fill-rule="nonzero" d="M9.38 212.26l91.05-1.2c1.9-.01 3.69.53 5.19 1.49 32.96 19.01 62.2 42.95 87.35 71.5 33.32-54.09 68.94-103.63 106.55-149.04C339.7 86.5 382.32 42.5 426.98 2.46a9.464 9.464 0 016.33-2.41L502.67 0c8.53 0 12.23 9.31 6.73 16.26-61.47 68.29-117.32 139.05-167.78 212a2075.014 2075.014 0 00-135.99 226.12c-2.4 4.65-8.14 6.49-12.79 4.09a9.476 9.476 0 01-4.35-4.63C146.26 363.35 86.92 286.45 4.14 229.6c-7.67-5.25-3.96-17.2 5.24-17.34z"/></svg></span>
+                        </button>
+                        <ul class="sort_box _filterLayer" id="genreList" style="display: none;">
+                            <li>
+                                <a href="#" class="_filterItem NPI=a:byall,g:en_en" data-filter="همه">
+                                    <span class="genre-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 512 459.53"><path fill-rule="nonzero" d="M9.38 212.26l91.05-1.2c1.9-.01 3.69.53 5.19 1.49 32.96 19.01 62.2 42.95 87.35 71.5 33.32-54.09 68.94-103.63 106.55-149.04C339.7 86.5 382.32 42.5 426.98 2.46a9.464 9.464 0 016.33-2.41L502.67 0c8.53 0 12.23 9.31 6.73 16.26-61.47 68.29-117.32 139.05-167.78 212a2075.014 2075.014 0 00-135.99 226.12c-2.4 4.65-8.14 6.49-12.79 4.09a9.476 9.476 0 01-4.35-4.63C146.26 363.35 86.92 286.45 4.14 229.6c-7.67-5.25-3.96-17.2 5.24-17.34z"/></svg></span>همه
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="_filterItem NPI=a:byaction,g:en_en" data-filter="اکشن">
+                                    <span class="genre-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 512 459.53"><path fill-rule="nonzero" d="M9.38 212.26l91.05-1.2c1.9-.01 3.69.53 5.19 1.49 32.96 19.01 62.2 42.95 87.35 71.5 33.32-54.09 68.94-103.63 106.55-149.04C339.7 86.5 382.32 42.5 426.98 2.46a9.464 9.464 0 016.33-2.41L502.67 0c8.53 0 12.23 9.31 6.73 16.26-61.47 68.29-117.32 139.05-167.78 212a2075.014 2075.014 0 00-135.99 226.12c-2.4 4.65-8.14 6.49-12.79 4.09a9.476 9.476 0 01-4.35-4.63C146.26 363.35 86.92 286.45 4.14 229.6c-7.67-5.25-3.96-17.2 5.24-17.34z"/></svg></span>اکشن
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="_filterItem NPI=a:bycomedy,g:en_en" data-filter="کمدی">
+                                    <span class="genre-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 512 459.53"><path fill-rule="nonzero" d="M9.38 212.26l91.05-1.2c1.9-.01 3.69.53 5.19 1.49 32.96 19.01 62.2 42.95 87.35 71.5 33.32-54.09 68.94-103.63 106.55-149.04C339.7 86.5 382.32 42.5 426.98 2.46a9.464 9.464 0 016.33-2.41L502.67 0c8.53 0 12.23 9.31 6.73 16.26-61.47 68.29-117.32 139.05-167.78 212a2075.014 2075.014 0 00-135.99 226.12c-2.4 4.65-8.14 6.49-12.79 4.09a9.476 9.476 0 01-4.35-4.63C146.26 363.35 86.92 286.45 4.14 229.6c-7.67-5.25-3.96-17.2 5.24-17.34z"/></svg></span>کمدی
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="_filterItem NPI=a:byfantasy,g:en_en" data-filter="فانتزی">
+                                    <span class="genre-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 512 459.53"><path fill-rule="nonzero" d="M9.38 212.26l91.05-1.2c1.9-.01 3.69.53 5.19 1.49 32.96 19.01 62.2 42.95 87.35 71.5 33.32-54.09 68.94-103.63 106.55-149.04C339.7 86.5 382.32 42.5 426.98 2.46a9.464 9.464 0 016.33-2.41L502.67 0c8.53 0 12.23 9.31 6.73 16.26-61.47 68.29-117.32 139.05-167.78 212a2075.014 2075.014 0 00-135.99 226.12c-2.4 4.65-8.14 6.49-12.79 4.09a9.476 9.476 0 01-4.35-4.63C146.26 363.35 86.92 286.45 4.14 229.6c-7.67-5.25-3.96-17.2 5.24-17.34z"/></svg></span>فانتزی
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="_filterItem NPI=a:byfantasy,g:en_en" data-filter="درام">
+                                    <span class="genre-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 512 459.53"><path fill-rule="nonzero" d="M9.38 212.26l91.05-1.2c1.9-.01 3.69.53 5.19 1.49 32.96 19.01 62.2 42.95 87.35 71.5 33.32-54.09 68.94-103.63 106.55-149.04C339.7 86.5 382.32 42.5 426.98 2.46a9.464 9.464 0 016.33-2.41L502.67 0c8.53 0 12.23 9.31 6.73 16.26-61.47 68.29-117.32 139.05-167.78 212a2075.014 2075.014 0 00-135.99 226.12c-2.4 4.65-8.14 6.49-12.79 4.09a9.476 9.476 0 01-4.35-4.63C146.26 363.35 86.92 286.45 4.14 229.6c-7.67-5.25-3.96-17.2 5.24-17.34z"/></svg></span>درام
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="_filterItem NPI=a:byfantasy,g:en_en" data-filter="روزمره">
+                                    <span class="genre-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 512 459.53"><path fill-rule="nonzero" d="M9.38 212.26l91.05-1.2c1.9-.01 3.69.53 5.19 1.49 32.96 19.01 62.2 42.95 87.35 71.5 33.32-54.09 68.94-103.63 106.55-149.04C339.7 86.5 382.32 42.5 426.98 2.46a9.464 9.464 0 016.33-2.41L502.67 0c8.53 0 12.23 9.31 6.73 16.26-61.47 68.29-117.32 139.05-167.78 212a2075.014 2075.014 0 00-135.99 226.12c-2.4 4.65-8.14 6.49-12.79 4.09a9.476 9.476 0 01-4.35-4.63C146.26 363.35 86.92 286.45 4.14 229.6c-7.67-5.25-3.96-17.2 5.24-17.34z"/></svg></span>روزمره
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="_filterItem NPI=a:byfantasy,g:en_en" data-filter="عاشقانه">
+                                    <span class="genre-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 512 459.53"><path fill-rule="nonzero" d="M9.38 212.26l91.05-1.2c1.9-.01 3.69.53 5.19 1.49 32.96 19.01 62.2 42.95 87.35 71.5 33.32-54.09 68.94-103.63 106.55-149.04C339.7 86.5 382.32 42.5 426.98 2.46a9.464 9.464 0 016.33-2.41L502.67 0c8.53 0 12.23 9.31 6.73 16.26-61.47 68.29-117.32 139.05-167.78 212a2075.014 2075.014 0 00-135.99 226.12c-2.4 4.65-8.14 6.49-12.79 4.09a9.476 9.476 0 01-4.35-4.63C146.26 363.35 86.92 286.45 4.14 229.6c-7.67-5.25-3.96-17.2 5.24-17.34z"/></svg></span>عاشقانه
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="_filterItem NPI=a:byfantasy,g:en_en" data-filter="ابرقهرمانانه">
+                                    <span class="genre-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 512 459.53"><path fill-rule="nonzero" d="M9.38 212.26l91.05-1.2c1.9-.01 3.69.53 5.19 1.49 32.96 19.01 62.2 42.95 87.35 71.5 33.32-54.09 68.94-103.63 106.55-149.04C339.7 86.5 382.32 42.5 426.98 2.46a9.464 9.464 0 016.33-2.41L502.67 0c8.53 0 12.23 9.31 6.73 16.26-61.47 68.29-117.32 139.05-167.78 212a2075.014 2075.014 0 00-135.99 226.12c-2.4 4.65-8.14 6.49-12.79 4.09a9.476 9.476 0 01-4.35-4.63C146.26 363.35 86.92 286.45 4.14 229.6c-7.67-5.25-3.96-17.2 5.24-17.34z"/></svg></span>ابرقهرمانانه
+                                </a>
+                            </li>
+                            </li>
+                            <li>
+                                <a href="#" class="_filterItem NPI=a:byfantasy,g:en_en" data-filter="علمی تخیلی">
+                                    <span class="genre-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 512 459.53"><path fill-rule="nonzero" d="M9.38 212.26l91.05-1.2c1.9-.01 3.69.53 5.19 1.49 32.96 19.01 62.2 42.95 87.35 71.5 33.32-54.09 68.94-103.63 106.55-149.04C339.7 86.5 382.32 42.5 426.98 2.46a9.464 9.464 0 016.33-2.41L502.67 0c8.53 0 12.23 9.31 6.73 16.26-61.47 68.29-117.32 139.05-167.78 212a2075.014 2075.014 0 00-135.99 226.12c-2.4 4.65-8.14 6.49-12.79 4.09a9.476 9.476 0 01-4.35-4.63C146.26 363.35 86.92 286.45 4.14 229.6c-7.67-5.25-3.96-17.2 5.24-17.34z"/></svg></span>علمی تخیلی
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="_filterItem NPI=a:byfantasy,g:en_en" data-filter="ترسناک">
+                                    <span class="genre-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 512 459.53"><path fill-rule="nonzero" d="M9.38 212.26l91.05-1.2c1.9-.01 3.69.53 5.19 1.49 32.96 19.01 62.2 42.95 87.35 71.5 33.32-54.09 68.94-103.63 106.55-149.04C339.7 86.5 382.32 42.5 426.98 2.46a9.464 9.464 0 016.33-2.41L502.67 0c8.53 0 12.23 9.31 6.73 16.26-61.47 68.29-117.32 139.05-167.78 212a2075.014 2075.014 0 00-135.99 226.12c-2.4 4.65-8.14 6.49-12.79 4.09a9.476 9.476 0 01-4.35-4.63C146.26 363.35 86.92 286.45 4.14 229.6c-7.67-5.25-3.96-17.2 5.24-17.34z"/></svg></span>ترسناک
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="_filterItem NPI=a:byfantasy,g:en_en" data-filter="ماورایی">
+                                    <span class="genre-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 512 459.53"><path fill-rule="nonzero" d="M9.38 212.26l91.05-1.2c1.9-.01 3.69.53 5.19 1.49 32.96 19.01 62.2 42.95 87.35 71.5 33.32-54.09 68.94-103.63 106.55-149.04C339.7 86.5 382.32 42.5 426.98 2.46a9.464 9.464 0 016.33-2.41L502.67 0c8.53 0 12.23 9.31 6.73 16.26-61.47 68.29-117.32 139.05-167.78 212a2075.014 2075.014 0 00-135.99 226.12c-2.4 4.65-8.14 6.49-12.79 4.09a9.476 9.476 0 01-4.35-4.63C146.26 363.35 86.92 286.45 4.14 229.6c-7.67-5.25-3.96-17.2 5.24-17.34z"/></svg></span>ماورایی
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="_filterItem NPI=a:byfantasy,g:en_en" data-filter="رازآلود">
+                                    <span class="genre-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 512 459.53"><path fill-rule="nonzero" d="M9.38 212.26l91.05-1.2c1.9-.01 3.69.53 5.19 1.49 32.96 19.01 62.2 42.95 87.35 71.5 33.32-54.09 68.94-103.63 106.55-149.04C339.7 86.5 382.32 42.5 426.98 2.46a9.464 9.464 0 016.33-2.41L502.67 0c8.53 0 12.23 9.31 6.73 16.26-61.47 68.29-117.32 139.05-167.78 212a2075.014 2075.014 0 00-135.99 226.12c-2.4 4.65-8.14 6.49-12.79 4.09a9.476 9.476 0 01-4.35-4.63C146.26 363.35 86.92 286.45 4.14 229.6c-7.67-5.25-3.96-17.2 5.24-17.34z"/></svg></span>رازآلود
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="_filterItem NPI=a:byfantasy,g:en_en" data-filter="ورزشی">
+                                    <span class="genre-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 512 459.53"><path fill-rule="nonzero" d="M9.38 212.26l91.05-1.2c1.9-.01 3.69.53 5.19 1.49 32.96 19.01 62.2 42.95 87.35 71.5 33.32-54.09 68.94-103.63 106.55-149.04C339.7 86.5 382.32 42.5 426.98 2.46a9.464 9.464 0 016.33-2.41L502.67 0c8.53 0 12.23 9.31 6.73 16.26-61.47 68.29-117.32 139.05-167.78 212a2075.014 2075.014 0 00-135.99 226.12c-2.4 4.65-8.14 6.49-12.79 4.09a9.476 9.476 0 01-4.35-4.63C146.26 363.35 86.92 286.45 4.14 229.6c-7.67-5.25-3.96-17.2 5.24-17.34z"/></svg></span>ورزشی
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="_filterItem NPI=a:byfantasy,g:en_en" data-filter="تاریخی">
+                                    <span class="genre-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 512 459.53"><path fill-rule="nonzero" d="M9.38 212.26l91.05-1.2c1.9-.01 3.69.53 5.19 1.49 32.96 19.01 62.2 42.95 87.35 71.5 33.32-54.09 68.94-103.63 106.55-149.04C339.7 86.5 382.32 42.5 426.98 2.46a9.464 9.464 0 016.33-2.41L502.67 0c8.53 0 12.23 9.31 6.73 16.26-61.47 68.29-117.32 139.05-167.78 212a2075.014 2075.014 0 00-135.99 226.12c-2.4 4.65-8.14 6.49-12.79 4.09a9.476 9.476 0 01-4.35-4.63C146.26 363.35 86.92 286.45 4.14 229.6c-7.67-5.25-3.96-17.2 5.24-17.34z"/></svg></span>تاریخی
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+        
+                <ul class="lst_type1 _titleListArea">
+                    {% for comic in top_genre_comics %}
+                    <li>
+                        <a href="{% url 'comic' comic.id %}" class="NPI=a:list,i:{{ comic.id }},g:en_en">
+                            <div class="pic_area">
+                                <img src="{{ comic.image.url }}" alt="{{ comic.title }}" width="80" height="80">
+                            </div>
+                            <span class="num_area">
+                                <span class="blind">ranking</span>
+                                <span class="ico_n1">{{ forloop.counter }}</span>
+                            </span>
+                            <div class="info_area">
+                                <p class="genre">{{ comic.genre }}</p>
+                                <p class="subj">{{ comic.title }}</p>
+                            </div>
+                        </a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+</div>
+</div>
+</div>
+{% include 'footer.html' %}
+{% endblock %}

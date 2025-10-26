@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% load static %}
+
+
+
+{% block content %}
+
+<div class="content" role="main" class="bg">
+            <div class="about_header_container">
+               
+<div class="about_header_img" style="background-image: url('{% static 'poster_about.jpg' %}');">
+</div>
+
+        <div class="about_header">    
+                <h2 class="about_header_title">به دنیای قصه‌ها قدم بگذار</h2>
+                <div class="about_header_description">
+                    هر صفحه، پنجره‌ای به خیال؛   هر قصه، یک دنیا ماجراجویی<br>برای خواندن به صورت کاملا رایگان، ثبت نام کنید.
+                </div>
+                {% if user.is_authenticated %}
+                <a class="text-decoration-none" href="{% url 'register_phone' %}">
+                    <button type="submit" class="btn btn-secondary btn-about">خواندن داستان های مصور</button>
+                </a>
+                {% else %}
+                <a class="text-decoration-none" href="{% url 'register_phone' %}">
+                    <button type="submit" class="btn btn-secondary btn-about">ثبت نام</button>
+                </a>
+                {% endif %}
+        </div>
+</div>
+
+        <div class="intro_about">
+            <h2 class="intro_about_title">
+                در هر لحظه، در هر جا، رایگان بخون، همراه با نما
+            </h2>
+            <div>
+                <img src="{% static 'platforms.png' %}" alt="نما" width="100%">
+            </div>
+        </div>
+
+        <div class="properties">
+            <div class="property">
+                <img class="property_icon" src="{% static 'property_1.png' %}" alt="نما">
+                <h3 class="propety_title">آنلاین</h3>
+                <p class="property_description">
+                    نیازی به دانلود نیست؛ همین حالا آنلاین بخون.
+                </p>
+            </div>
+            <div class="property">
+                <img class="property_icon" src="{% static 'property_2.png' %}" alt="نما">
+                <h3 class="propety_title">دنبال کردن</h3>
+                <p class="property_description">
+                   داستان‌های محبوبت رو دنبال کن؛ هر وقت خواستی، از همون جای قبلی ادامه بده.
+                </p>
+            </div>
+            <div class="property">
+                <img class="property_icon" src="{% static 'property_3.png' %}" alt="نما">
+                <h3 class="propety_title">دسترسی</h3>
+                <p class="property_description">
+                    دسترسی بی‌وقفه؛ هر زمان، هر مکان، روی هر دستگاه.
+                </p>
+            </div>
+            <div class="property">
+                <img class="property_icon" src="{% static 'property_4.png' %}" alt="نما">
+                <h3 class="propety_title">رایگان</h3>
+                <p class="property_description">
+                    کاملاً رایگان؛ بدون هزینه، بدون اشتراک، بدون محدودیت.
+                </p>
+            </div>
+        </div>
+</div>
+
+
+{% include 'footer.html' %}
+{% endblock %}

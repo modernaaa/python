@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+
+{% block content %}
+{% include 'navbar.html' %}
+
+<div id="container" role="main" class="bg">
+    <div id="content">
+        <div class="job-cont">
+            <div class="job-detail">
+
+<h1>به ما بپیوندید</h1>
+
+<p>ما در "نما" همیشه به دنبال افراد بااستعداد و پرانرژی هستیم که به تیم ما بپیوندند. اگر شما هم علاقه‌مند به همکاری با ما هستید، خوشحال می‌شویم که شما را بشناسیم!</p>
+
+<h2>چرا به ما بپیوندید؟</h2>
+<ul>
+    <li>فرصت‌های شغلی متنوع و چالش‌برانگیز</li>
+    <li>محیط کاری خلاق و پویا</li>
+    <li>امکان یادگیری و رشد حرفه‌ای</li>
+    <li>تیم دوستانه و حمایت‌گر</li>
+</ul>
+
+<h2>چگونه می‌توانید به ما بپیوندید؟</h2>
+<p>اگر شما یک مترجم، ادیتور، یا هر فرد خلاق دیگری هستید که به دنیای کمیک‌ها علاقه دارد، ما به دنبال شما هستیم! با هم می‌توانیم دنیای کمیک‌ها را به زبان فارسی زنده کنیم و به دیگران این امکان را بدهیم که از این هنر زیبا بهره‌مند شوند.</p>
+<div class="jobs"><div class="jobs-cont">
+    {% for job in jobs %}
+    {% if user.is_authenticated %}
+        
+            <a href="{% url 'job' job.id %}"><div class="shadow-custom">{{ job.title }}<svg fill="#ffffff" height="16px" width="16px" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 330 330" xml:space="preserve" stroke="#ffffff" stroke-width="33">
+
+                <g id="SVGRepo_bgCarrier" stroke-width="0"/>
+                
+                <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"/>
+                
+                <g id="SVGRepo_iconCarrier"> <path id="XMLID_92_" d="M111.213,165.004L250.607,25.607c5.858-5.858,5.858-15.355,0-21.213c-5.858-5.858-15.355-5.858-21.213,0.001 l-150,150.004C76.58,157.211,75,161.026,75,165.004c0,3.979,1.581,7.794,4.394,10.607l150,149.996 C232.322,328.536,236.161,330,240,330s7.678-1.464,10.607-4.394c5.858-5.858,5.858-15.355,0-21.213L111.213,165.004z"/> </g>
+                
+                </svg></div></a>
+        
+        {% else %}
+        
+            <a href="{% url 'login' %}"><div class="shadow-custom">{{ job.title }}<svg fill="#ffffff" height="16px" width="16px" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 330 330" xml:space="preserve" stroke="#ffffff" stroke-width="33">
+
+                <g id="SVGRepo_bgCarrier" stroke-width="0"/>
+                
+                <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"/>
+                
+                <g id="SVGRepo_iconCarrier"> <path id="XMLID_92_" d="M111.213,165.004L250.607,25.607c5.858-5.858,5.858-15.355,0-21.213c-5.858-5.858-15.355-5.858-21.213,0.001 l-150,150.004C76.58,157.211,75,161.026,75,165.004c0,3.979,1.581,7.794,4.394,10.607l150,149.996 C232.322,328.536,236.161,330,240,330s7.678-1.464,10.607-4.394c5.858-5.858,5.858-15.355,0-21.213L111.213,165.004z"/> </g>
+                
+                </svg></div></a>
+        
+        {% endif %}
+        {% empty %}
+        <p>در حال حاضر هیچ فرصت شغلی موجود نیست.</p>
+    {% endfor %}</div>
+        
+</div>
+</div>
+</div>
+</div>
+</div>
+{% include 'footer.html' %}
+{% endblock %}

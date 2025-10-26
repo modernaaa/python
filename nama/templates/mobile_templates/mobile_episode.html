@@ -1,0 +1,279 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="wrap" id="wrap">
+    <header role="banner" id="header" class="sub_header3  _toolbar" >
+        <h1 class="h1_viewer">
+            <a href="#" class="_goTop">{{ episode.title }}</a>
+            <a href="{% url 'comic' episode.comic.id %}" class="btn_list v2 NPI=a:end,g:en_en">
+                <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor" class="bi bi-list-ul" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd" d="M5 11.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5m-3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2m0 4a1 1 0 1 0 0-2 1 1 0 0 0 0 2m0 4a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/>
+                  </svg>
+                  <span class="u_vc">list</span>
+            </a>
+        </h1>
+    </header>
+
+    <div id="ct" role="main" class="ct_type4">
+        <div class="viewer_img" id="_viewer" style="touch-action: pan-y; user-select: none;;">
+            {% for image in images %}
+            <div class="flick-cnt _imageWrap" style="width: 100%; text-align: center;">
+                <img class="_checkVisible" width="100%" src="{{ image.image_list.url }}" >
+            </div>
+            {% empty %}
+            <p>No images available for this episode.</p>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="viewer_cont_wrap _readComplete">
+        <div class="viewer_updated  _viewer_updated">پخش هر {{ comic.day_of_week }}</div>
+        <div class="viewer_sns_area _viewer_sns_area">
+            <p class="fav_area">
+            {% if user in comic.saves.all %}
+            <a href="{% url 'comic_save' comic.id %}" class="btn_favotites btn_faved" data-page-source="ViewerEnd"><svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor" class="bi bi-check" viewBox="0 0 16 16">
+                <path d="M10.97 4.97a.75.75 0 0 1 1.07 1.05l-3.99 4.99a.75.75 0 0 1-1.08.02L4.324 8.384a.75.75 0 1 1 1.06-1.06l2.094 2.093 3.473-4.425z"/>
+              </svg></a>
+            {% else %}
+            <a href="{% url 'comic_save' comic.id %}" class="btn_favotites btn_fav" data-page-source="ViewerEnd"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-plus" viewBox="0 0 16 16">
+                <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4"/>
+              </svg>دنبال کردن</a>
+            {% endif %}
+            </p>
+        </div>
+        <div class="viewer_also_like _viewer_also_like">
+            <h3>همچنین شاید بپسندید</h3>
+            <ul class="lst_type7">
+                {% if related_comics %}
+                {% for related_comic in related_comics %}
+                        <li>
+                            <a href="{% url 'comic' related_comic.id %}" class="lst_item">
+                                <p class="pic"><img src="{{ related_comic.mobile_image.url }}" alt="{{ related_comic.title }}" width="100%"></p>
+                                <div class="info">
+                                    <p class="subj"><span class="ellipsis">{{ related_comic.title }}</span></p>
+                                    <p class="summary"><span class="ellipsis">{{ comic.description }}</span></p>
+                                    <p class="grade_area1">
+                                        <span class="grade"><svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="11px" height="11px" fill="currentColor" x="0px" y="0px" viewBox="0 0 122.88 107.41" style="enable-background:new 0 0 122.88 107.41" xml:space="preserve"><style type="text/css">.st0{fill-rule:evenodd;clip-rule:evenodd;}</style><g><path class="st0" d="M60.83,17.19C68.84,8.84,74.45,1.62,86.79,0.21c23.17-2.66,44.48,21.06,32.78,44.41 c-3.33,6.65-10.11,14.56-17.61,22.32c-8.23,8.52-17.34,16.87-23.72,23.2l-17.4,17.26L46.46,93.56C29.16,76.9,0.95,55.93,0.02,29.95 C-0.63,11.75,13.73,0.09,30.25,0.3C45.01,0.5,51.22,7.84,60.83,17.19L60.83,17.19L60.83,17.19z"/></g></svg></span>
+                                        <em class="grade_num">{% if related_comic.total_likes %}{{ related_comic.total_likes }}{% else %} {% endif %}</em>
+                                    </p>
+                                </div>
+                            </a>
+                        </li>
+                        {% endfor %}
+                        {% else %}
+                        <p>هیچ کمیکی برای نمایش وجود ندارد.</p>
+                        {% endif %}
+            </ul>
+        </div>
+    <a href="#" class="viewer_top _goTop">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-chevron-up" viewBox="0 0 16 16">
+            <path fill-rule="evenodd" d="M7.646 4.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1-.708.708L8 5.707l-5.646 5.647a.5.5 0 0 1-.708-.708z"/>
+        </svg>
+        بالا
+    </a>
+    
+    <div class="viewer_footer _toolbar">
+        <div class="viewer_sequence" id="toolbarEpisodeListArea">
+            <div class="scroll_list">
+                <ul id="sequence_scroll" class="sequence_list">
+                    <div class="eg-flick-viewport">
+                        <div class="eg-flick-camera">
+                            {% for episode in all_episodes %}
+                            <li class="eg-flick-panel {% if episode.episode_number == current_episode_number %}on{% endif %}" data-episode-number="{{ episode.episode_number }}">
+                                <a href="{% url 'episode' episode.comic_id episode.episode_number %}" class="N=a:viw.navimg,g:en_en">
+                                    {% if episode.episode_number != current_episode_number %}
+                                        <span class="num">#{{ episode.episode_number }}</span>
+                                    {% endif %}
+                                    <img class="_thumbnailCheckVisible" src="{{ episode.image.url }}" alt="Episode {{ episode.episode_number }}" width="100%" height="100%">
+                                </a>
+                            </li>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </ul>
+            </div>
+        </div>
+        
+        
+        
+        
+        
+        
+        {% if user.is_authenticated %}
+        {% if user in episode.likes.all %}
+        <a href="{% url 'episode_like' comic.id episode.episode_number %}" class="btn_likeit NPI=a:like,g:en_en off" aria-disabled="false" id="likeIt">
+            <span class="u_vc">like it</span>
+            <em class="ico_like_episode"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-heart-fill" viewBox="0 0 16 16">
+                <path fill-rule="evenodd" d="M8 1.314C12.438-3.248 23.534 4.735 8 15-7.534 4.736 3.562-3.248 8 1.314"/>
+              </svg></em>
+            {{ episode.number_of_likes }}
+        </a>
+        {% else %}
+        <a href="{% url 'episode_like' comic.id episode.episode_number %}" class="btn_likeit NPI=a:like,g:en_en off" aria-disabled="false" id="likeIt">
+            <em class="ico_like_episode"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-heart" viewBox="0 0 16 16">
+                <path d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143q.09.083.176.171a3 3 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15"/>
+              </svg></em>
+            {{ episode.number_of_likes }}
+        </a>
+        {% endif %}
+        {% else %}
+        <a href="{% url 'episode_like' comic.id episode.episode_number %}" class="btn_likeit NPI=a:like,g:en_en off" aria-disabled="false" id="likeIt">
+            <em class="ico_like_episode"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-heart" viewBox="0 0 16 16">
+                <path d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143q.09.083.176.171a3 3 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15"/>
+              </svg></em>
+            <span class="like_tx_episode">پسندیدن</span>
+        </a>
+        {% endif %}
+        <a href="{% url 'comments' comic_id=episode.comic.id episode_number=episode.episode_number %}" class="btn_comment _btn_comment_scroll NPI=a:comment,g:en_en" aria-disabled="false">
+            <span class="u_vc">comment</span>
+            <span class="_commentCount">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-chat-square-dots-fill" viewBox="0 0 16 16">
+                    <path d="M0 2a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.5a1 1 0 0 0-.8.4l-1.9 2.533a1 1 0 0 1-1.6 0L5.3 12.4a1 1 0 0 0-.8-.4H2a2 2 0 0 1-2-2zm5 4a1 1 0 1 0-2 0 1 1 0 0 0 2 0m4 0a1 1 0 1 0-2 0 1 1 0 0 0 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/>
+                  </svg>
+                  {{ total_comments }}
+        </span>
+    </a>
+    <span class="paginate">
+        {% if next_post %}
+        <a href="{% url 'episode' comic.id next_post.episode_number %}" class="lk_prev NPI=a:epprev,g:en_en _prevEpisode">
+            <span class="u_vc">prev</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-caret-right-fill" viewBox="0 0 16 16">
+                <path d="m12.14 8.753-5.482 4.796c-.646.566-1.658.106-1.658-.753V3.204a1 1 0 0 1 1.659-.753l5.48 4.796a1 1 0 0 1 0 1.506z"/>
+              </svg>
+        </a>
+        {% else %}
+        <span  title="Previouse Page" class="arrow">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-caret-right-fill" viewBox="0 0 16 16">
+            <path d="m12.14 8.753-5.482 4.796c-.646.566-1.658.106-1.658-.753V3.204a1 1 0 0 1 1.659-.753l5.48 4.796a1 1 0 0 1 0 1.506z"/>
+          </svg>
+        </span>
+        {% endif %}
+        <span class="num1"><strong>#{{ episode.episode_number }}</strong></span>
+        {% if previous_post %}
+        <a href="{% url 'episode' comic.id previous_post.episode_number %}" class="lk_next NPI=a:epnext,g:en_en _nextEpisode">
+            <span class="u_vc">next</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-caret-left-fill" viewBox="0 0 16 16">
+                <path d="m3.86 8.753 5.482 4.796c.646.566 1.658.106 1.658-.753V3.204a1 1 0 0 0-1.659-.753l-5.48 4.796a1 1 0 0 0 0 1.506z"/>
+              </svg>
+        </a>
+        {% else %}
+        <span  title="Next Page" class="arrow"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-caret-left-fill" viewBox="0 0 16 16">
+            <path d="m3.86 8.753 5.482 4.796c.646.566 1.658.106 1.658-.753V3.204a1 1 0 0 0-1.659-.753l-5.48 4.796a1 1 0 0 0 0 1.506z"/>
+          </svg></span>
+        {% endif %}
+    </span>
+</span>
+    </div>
+</div>
+
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const panels = document.querySelectorAll('.eg-flick-panel');
+    const scrollList = document.querySelector('.scroll_list');
+    let startX, scrollLeft;
+
+    // Get the current episode number from the URL or a global variable
+    const currentEpisodeNumber = {{ current_episode_number }}; // Pass this from your Django context
+
+    // Highlight the active episode based on the current episode number
+    let activePanel = null;
+    panels.forEach(panel => {
+        const episodeNumber = parseInt(panel.getAttribute('data-episode-number'), 10);
+        if (episodeNumber === currentEpisodeNumber) {
+            panel.classList.add('on'); // Add 'on' class to the active episode
+            activePanel = panel; // Store the active panel for centering
+        }
+
+        panel.addEventListener('click', function() {
+            // Remove 'on' class from all panels
+            panels.forEach(p => p.classList.remove('on'));
+            // Add 'on' class to the clicked panel
+            this.classList.add('on');
+
+            // Center the clicked panel
+            centerPanel(this);
+        });
+    });
+
+    // Center the active panel on page load
+    if (activePanel) {
+        centerPanel(activePanel);
+    }
+
+    // Touch event listeners for swiping
+    scrollList.addEventListener('mousedown', (e) => {
+        startX = e.pageX - scrollList.offsetLeft;
+        scrollLeft = scrollList.scrollLeft;
+        scrollList.style.cursor = 'grabbing';
+    });
+
+    scrollList.addEventListener('mouseleave', () => {
+        scrollList.style.cursor = 'grab';
+    });
+
+    scrollList.addEventListener('mouseup', () => {
+        scrollList.style.cursor = 'grab';
+    });
+
+    scrollList.addEventListener('mousemove', (e) => {
+        if (!startX) return; // If not dragging, do nothing
+        e.preventDefault();
+        const x = e.pageX - scrollList.offsetLeft;
+        const walk = (x - startX) * 2; // The multiplier controls the scroll speed
+        scrollList.scrollLeft = scrollLeft - walk;
+    });
+
+    // Touch events for mobile
+    scrollList.addEventListener('touchstart', (e) => {
+        startX = e.touches[0].pageX - scrollList.offsetLeft;
+        scrollLeft = scrollList.scrollLeft;
+    });
+
+    scrollList.addEventListener('touchmove', (e) => {
+        if (!startX) return; // If not dragging, do nothing
+        const x = e.touches[0].pageX - scrollList.offsetLeft;
+        const walk = (x - startX) * 2; // The multiplier controls the scroll speed
+        scrollList.scrollLeft = scrollLeft - walk;
+    });
+
+    function centerPanel(panel) {
+        const panelRect = panel.getBoundingClientRect();
+        const scrollListRect = scrollList.getBoundingClientRect();
+        const offset = panelRect.left - scrollListRect.left;
+
+        // Scroll to the clicked panel
+        scrollList.scrollTo({
+            left: scrollList.scrollLeft + offset - (scrollListRect.width / 2) + (panelRect.width / 2),
+            behavior: 'smooth'
+        });
+    }
+});
+
+
+document.addEventListener('DOMContentLoaded', function () {
+    const contentArea = document.getElementById('ct');
+    const header = document.getElementById('header');
+    const footer = document.querySelector('.viewer_footer');
+
+    if (!contentArea || !header || !footer) return;
+
+    let isVisible = true;
+
+    contentArea.addEventListener('click', function () {
+        isVisible = !isVisible;
+
+        const opacity = isVisible ? '1' : '0';
+        const pointerEvents = isVisible ? 'auto' : 'none';
+
+        header.style.opacity = opacity;
+        header.style.pointerEvents = pointerEvents;
+
+        footer.style.opacity = opacity;
+        footer.style.pointerEvents = pointerEvents;
+    });
+});
+
+    </script>
+{% endblock %}

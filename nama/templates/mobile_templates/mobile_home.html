@@ -1,0 +1,364 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+{% include 'mobile_templates/mobile_navbar.html' %}
+
+<div id="ct" role="main" class="NE=a:hom">
+    <div class="work_head" id="mainBannerList">
+        <div id="mainBannerFlick">
+            <div class="eg-flick-viewport">
+                <div class="eg-flick-camera">
+                    {% for mobile_banner in mobile_banners %}
+                    <div class="main_banners">
+                        <a href="{% url 'comic' mobile_banner.comic.id %}" class="link">
+                            <div class="img_area">
+                                <img src="{{ mobile_banner.image.url }}" width="100%" alt="">
+                            </div>
+                            <div class="banner_text_area">
+                                <div class="tag_area">
+                                    {% for tag in mobile_banner.tag_list %}
+                                    <span class="tag {% if forloop.first %}highlight{% endif %}">{{ tag }}</span>
+                                    {% endfor %}
+                                </div>
+                                <p class="description">{{ mobile_banner.description }}</p>
+                            </div>
+                        </a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        <div class="page_area" id="mainBannerFlickNavi">
+            <span class="page_number"><span class="current">1</span>/<span class="total">{{ mobile_banners.count }}</span></span>
+        </div>
+    </div>
+    <h2 class="title">
+        تازه های نما
+    </h2>
+    <ul class="lst_type6 main">
+		{% for comic in mobile_new %}
+        <li class="">
+            
+            <a href="{% url 'comic' comic.comic.id %}" class="NPI=a:newlist,i:7523,g:en_en">
+                {% if comic.image %}
+                <div class="pic" style="background-image:url('{{ comic.image.url }}')"></div>
+                {% else %}
+                <p>No image available</p>
+            {% endif %}
+                <div class="info">
+                    <p class="genre">
+                        {{ comic.comic.genre }}
+                    </p>
+                    <p class="subj">
+                        <span class="ellipsis">{{ comic.comic.title }}</span>
+                    </p>
+                    <p class="summary">
+                        <span class="ellipsis">{{ comic.comic.description|truncatewords:20 }}</span>
+                    </p>
+                </div>
+        </a>
+        {% empty %}
+        <p>No new images available.</p>
+    
+    </li>
+    {% endfor %}
+</ul>
+<h2 class="title">
+	<a href="{% url 'comics' %}">انتخاب‌های امروز<span class="ico_arrow"><svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="16" height="16" fill="currentColor" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 298 511.93"><path fill-rule="nonzero" d="M285.77 441c16.24 16.17 16.32 42.46.15 58.7-16.16 16.24-42.45 16.32-58.69.16l-215-214.47c-16.24-16.16-16.32-42.45-.15-58.69L227.23 12.08c16.24-16.17 42.53-16.09 58.69.15 16.17 16.24 16.09 42.54-.15 58.7l-185.5 185.04L285.77 441z"/></svg></span></a>
+</h2>
+<div class="daily_list main">
+	<ul class="lst_type1" id="todaysWebtoonList">
+        {% for comic in mobile_daily %}
+    <li>
+	<a class="lst_item N=a:hom.tdylist,i:5879,g:en_en" href="{% url 'comic' comic.comic.id %}">
+		<div class="icon_area">
+			<span class="ico ico_up">UP</span>
+		</div>
+		<div class="pic">
+            {% if comic.comic.mobile_image %}
+			<img alt="{{ comic.comic.title }}" width="100%" src="{{ comic.comic.mobile_image.url }}">
+            {% else %}
+            
+        {% endif %}
+		</div>
+		<div class="info">
+			<p class="genre {% if comic.comic.genre == 'فانتزی' %}g_fantasy{% elif comic.comic.genre == 'کمدی' %}g_comedy{% elif comic.comic.genre == 'عاشقانه' %}g_romance{% elif comic.comic.genre == 'اکشن' %}g_action{% elif comic.comic.genre == 'درام' %}g_drama{% elif comic.comic.genre == 'ترسناک' %}g_horror{% elif comic.comic.genre == 'علمی تخیلی' %}g_scifi{% elif comic.comic.genre == 'روزمره' %}g_daily{% elif comic.comic.genre == 'ابرقهرمانانه' %}g_superhero{% elif comic.comic.genre == 'ماورایی' %}g_supernatural{% elif comic.genre == 'رازآلود' %}g_mystery{% elif comic.comic.genre == 'ورزشی' %}g_sport{% elif comic.comic.genre == 'تاریخی' %}g_historical{% endif %}">{{ comic.comic.genre }}</p>
+			<p class="subj"><span class="ellipsis">{{ comic.comic.title }}</span></p>
+			<p class="grade_area">
+			<span class="grade"><svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="11px" height="11px" fill="currentColor" x="0px" y="0px" viewBox="0 0 122.88 107.41" style="enable-background:new 0 0 122.88 107.41" xml:space="preserve"><style type="text/css">.st0{fill-rule:evenodd;clip-rule:evenodd;}</style><g><path class="st0" d="M60.83,17.19C68.84,8.84,74.45,1.62,86.79,0.21c23.17-2.66,44.48,21.06,32.78,44.41 c-3.33,6.65-10.11,14.56-17.61,22.32c-8.23,8.52-17.34,16.87-23.72,23.2l-17.4,17.26L46.46,93.56C29.16,76.9,0.95,55.93,0.02,29.95 C-0.63,11.75,13.73,0.09,30.25,0.3C45.01,0.5,51.22,7.84,60.83,17.19L60.83,17.19L60.83,17.19z"/></g></svg></span>
+			<em class="grade_num">{% if comic.comic.total_likes %}{{ comic.comic.total_likes }}{% else %} {% endif %}</em>
+			</p>
+		</div>
+	</a>
+</li>
+{% endfor %}
+
+</ul>
+</div>
+{% if user.is_authenticated %}
+{% else %}
+<div class="main_login">
+    <a href="{% url 'login' %}" class="NPI=a:loginbanner:,g:en_en">
+        <span>برای داستان‌های بیشتر به جمع "نما" بپیوندید!</span>
+        <strong>ورود</strong>
+    </a>
+</div>
+{% endif %}
+<h2 class="title v2"><a>ژانرهای محبوب</a></h2>
+<div class="main_genre_wrap _favoriteGenre g_fantasy" id="favoriteGenre1">
+    <h2 class="title">
+        <a href="">فانتزی <span class="genre_dsc">پرواز خیال در آسمان‌ افسانه ها.</span></a>
+    </h2>
+    <div class="main_genre_cont">
+        <div class="scroll_list_main">
+            <ul id="view_genre_FANTASY" style="display: flex; padding: 0; margin: 0; list-style: none; overflow-x: auto;">
+                {% for comic in mobile_fantasy_comics %}
+                <li class="eg-flick-panel" style="margin-right: 10px;">
+                    <a href="{% url 'comic' comic.id %}" class="N=a:hom.gnrlist,i:3042,g:en_en">
+                        <img src="{{ comic.image.url }}" width="100%" height="100%">
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="main_genre_wrap _favoriteGenre g_romance" id="favoriteGenre2">
+    <h2 class="title">
+        <a href="" class="NPI=a:gnrmore,g:en_en">درام <span class="genre_dsc">نغمه‌های  روح در بزم حقیقت.</span></a>
+    </h2>
+    <div class="main_genre_cont">
+        <div class="scroll_list_main">
+            <ul id="view_genre_ROMANCE" style="display: flex; padding: 0; margin: 0; list-style: none; overflow-x: auto;">
+                {% for comic in mobile_drama_comics %}
+                <li class="eg-flick-panel" style="margin-right: 10px;">
+                    <a href="{% url 'comic' comic.id %}" class="N=a:hom.gnrlist,i:7484,g:en_en">
+                        <img src="{{ comic.image.url }}" width="100%" height="100%">
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+
+<h2 class="title">
+    <a>پرطرفدار</a>
+</h2>
+
+<div class="toprated_list">
+    <ul class="lst_type2">
+        {% for comic in popular_comics %}
+            <li>
+                <a href="{% url 'comic' comic.id %}" class="N=a:hom.popular,i:{{ forloop.counter }},r:{{ forloop.counter }},g:en_en">
+                    <div class="row">
+                        <div class="col number">
+                            <span class="rank{{ forloop.counter }}">
+                                {% if forloop.counter == 1 %}
+                                    <span class="icon-container">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="27" height="27" fill="rgb(144, 61, 216)" class="bi bi-gear-wide" viewBox="0 0 16 16">
+                                            <path d="M8.932.727c-.243-.97-1.62-.97-1.864 0l-.071.286a.96.96 0 0 1-1.622.434l-.205-.211c-.695-.719-1.888-.03-1.613.931l.08.284a.96.96 0 0 1-1.186 1.187l-.284-.081c-.96-.275-1.65.918-.931 1.613l.211.205a.96.96 0 0 1-.434 1.622l-.286.071c-.97.243-.97 1.62 0 1.864l.286.071a.96.96 0 0 1 .434 1.622l-.211.205c-.719.695-.03 1.888.931 1.613l.284-.08a.96.96 0 0 1 1.187 1.187l-.081.283c-.275.96.918 1.65 1.613.931l.205-.211a.96.96 0 0 1 1.622.434l.071.286c.243.97 1.62.97 1.864 0l.071-.286a.96.96 0 0 1 1.622-.434l.205.211c.695.719 1.888.03 1.613-.931l-.08-.284a.96.96 0 0 1 1.187-1.187l.283.081c.96.275 1.65-.918.931-1.613l-.211-.205a.96.96 0 0 1 .434-1.622l.286-.071c.97-.243.97-1.62 0-1.864l-.286-.071a.96.96 0 0 1-.434-1.622l.211-.205c.719-.695.03-1.888-.931-1.613l-.284.08a.96.96 0 0 1-1.187-1.186l.081-.284c.275-.96-.918-1.65-1.613-.931l-.205.211a.96.96 0 0 1-1.622-.434zM8 12.997a4.998 4.998 0 1 1 0-9.995 4.998 4.998 0 0 1 0 9.996z"/>
+                                        </svg>
+                                    </span>
+                                {% endif %}
+                                {{ forloop.counter }}
+                            </span>
+                        </div>
+                        <div class="col pic"><span><img src="{{ comic.image.url }}" width="100%" alt="{{ comic.title }}"></span></div>
+                        <div class="col info">
+                            <p class="genre">{{ comic.genre }}</p>
+                            <p class="col subj">
+                                <strong class="ellipsis">{{ comic.title }}</strong>
+                            </p>
+                        </div>
+                    </div>
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+</div>
+
+
+
+
+
+</div>
+{% include 'footer.html' %}
+
+
+
+<style>
+    .eg-flick-viewport {
+        overflow: hidden;
+        width: 100%; /* Set the width of the viewport */
+        height: 374.25px;
+        position: relative; /* Set position relative for absolute positioning of slides */
+        z-index: 2000;
+        overflow:
+        hidden;
+        min-height: 100%;
+        width: 100%;
+        touch-action: pan-y;
+        user-select: none;
+    }
+
+    .eg-flick-camera {
+        transition: transform 0.5s ease; /* Smooth transition for slide change */
+        width: 100%;
+        height: 100%;
+    }
+    .main_banners {
+    width: 100%;
+    flex-shrink: 0; /* Prevent slides from shrinking */
+}
+
+   @media (max-width: 400px) {
+  .work_head .eg-flick-viewport {
+        height: 350px;
+  }
+}
+
+   @media (max-width: 370px) {
+  .work_head .eg-flick-viewport {
+        height: 325px;
+  }
+}
+
+@media (max-width: 350px) {
+  .work_head .eg-flick-viewport {
+    height: 300px;
+  }
+}
+
+
+
+    @media (min-width: 481px) {
+  .work_head .main_banners {
+    width: 56%;
+  }
+}
+
+    .is_on {
+        position: absolute; /* Set active slide to absolute */
+        top: 0; /* Align to the top */
+        left: 0; /* Align to the left */
+        width: 100%; /* Ensure it takes full width */
+        z-index: 1; /* Bring it to the front */
+    }
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const camera = document.querySelector('.eg-flick-camera');
+  const originalSlides = document.querySelectorAll('.main_banners');
+  const totalSlides = originalSlides.length;
+  const slideWidth = originalSlides[0].getBoundingClientRect().width;
+
+  // Clone first and last slides
+  const firstClone = originalSlides[0].cloneNode(true);
+  const lastClone = originalSlides[totalSlides - 1].cloneNode(true);
+
+  camera.appendChild(firstClone); // Add clone of first slide at the end
+  camera.insertBefore(lastClone, originalSlides[0]); // Add clone of last slide at the beginning
+
+  const allSlides = document.querySelectorAll('.main_banners'); // Includes clones
+  let currentIndex = 1; // Start at the first real slide
+
+  // Function to update slide positions and camera transform
+  function updatePositions(animate = true) {
+    const translateXValue = -currentIndex * slideWidth;
+    camera.style.transform = `translate3d(${translateXValue}px, 0px, 0px)`;
+    camera.style.transition = animate ? "transform 0.5s ease-in-out" : "none";
+
+    allSlides.forEach((slide, index) => {
+      const leftValue = index * slideWidth;
+      slide.style.left = `${leftValue}px`;
+      slide.style.position = "absolute";
+      slide.style.transition = "left 0.5s ease-in-out";
+
+      if (index === currentIndex) {
+        slide.classList.add('is_on');
+      } else {
+        slide.classList.remove('is_on');
+      }
+    });
+
+    updatePagination();
+  }
+
+  // Function to go to the next slide
+  function nextSlide() {
+    currentIndex++;
+    updatePositions();
+
+    if (currentIndex === allSlides.length - 1) {
+      setTimeout(() => {
+        currentIndex = 1;
+        updatePositions(false);
+      }, 500);
+    }
+  }
+
+  // Function to go to the previous slide
+  function prevSlide() {
+    currentIndex--;
+    updatePositions();
+
+    if (currentIndex === 0) {
+      setTimeout(() => {
+        currentIndex = allSlides.length - 2;
+        updatePositions(false);
+      }, 500);
+    }
+  }
+
+function updatePagination() {
+  const current = document.querySelector('.current');
+  if (!current) return;
+
+  let logicalIndex = currentIndex;
+
+  if (currentIndex === 0) {
+    logicalIndex = totalSlides;
+  } else if (currentIndex === allSlides.length - 1) {
+    logicalIndex = 1;
+  } else {
+    logicalIndex = currentIndex;
+  }
+
+  current.textContent = logicalIndex;
+}
+
+  // Initialize slider
+  updatePositions(false);
+
+  // Auto-slide every 3 seconds
+  setInterval(nextSlide, 3000);
+
+  // Touch support
+  let startX = 0;
+  let endX = 0;
+
+  document.addEventListener("touchstart", function (event) {
+    startX = event.touches[0].clientX;
+  });
+
+  document.addEventListener("touchmove", function (event) {
+    endX = event.touches[0].clientX;
+  });
+
+  document.addEventListener("touchend", function () {
+    if (startX > endX + 50) {
+      nextSlide();
+    } else if (startX < endX - 50) {
+      prevSlide();
+    }
+  });
+});
+
+
+</script>
+
+
+{% endblock %}

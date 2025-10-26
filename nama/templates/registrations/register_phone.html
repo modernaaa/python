@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="col-md-6 offset-md-3">
+    <h1>ثبت شماره تلفن</h1>
+    <br>
+    <form method="POST" action="{% url 'register_phone' %}">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="phone">شماره تلفن</label>
+            <input type="text" name="phone" id="phone" class="form-control" placeholder="مثلاً 09123456789" required>
+        </div>
+        <br>
+        <button type="submit" class="btn btn-primary">ارسال کد تایید</button>
+    </form>
+<br>
+    <p class="text-secondary">قبلا ثبت نام کرده اید؟
+        <a class="text-decoration-none" href="{% url 'login' %}">ورود</a>
+    </p>
+</div>
+
+
+{% endblock content %}

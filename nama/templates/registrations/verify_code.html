@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="col-md-6 offset-md-3">
+    <h1>تایید شماره تلفن</h1>
+    <br>
+    <form method="POST" action="{% url 'verify_code' %}">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="code">کد ارسال شده</label>
+            <input type="text" name="code" id="code" class="form-control" placeholder="کد ۶ رقمی" required>
+        </div>
+        <br>
+        <button type="submit" class="btn btn-success">تایید</button>
+    </form>
+
+    <br>
+    <form method="POST" action="{% url 'resend_code' %}">
+        {% csrf_token %}
+        <button id="resendBtn" type="submit" class="btn btn-secondary" {% if remaining_seconds > 0 %}disabled{% endif %}>
+    {% if remaining_seconds > 0 %}
+        ارسال مجدد کد ({{ remaining_seconds }})
+    {% else %}
+        ارسال مجدد کد
+    {% endif %}
+</button>
+    </form>
+</div>
+
+<script>
+let seconds = "{{ remaining_seconds }}";
+const resendBtn = document.getElementById('resendBtn');
+
+function formatTime(sec) {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return `${m}:${s.toString().padStart(2, '0')}`;
+}
+
+if (seconds > 0) {
+    resendBtn.textContent = `ارسال مجدد کد (${formatTime(seconds)})`;
+    const countdown = setInterval(() => {
+        seconds--;
+        resendBtn.textContent = `ارسال مجدد کد (${formatTime(seconds)})`;
+        if (seconds <= 0) {
+            resendBtn.disabled = false;
+            resendBtn.textContent = "ارسال مجدد کد";
+            clearInterval(countdown);
+        }
+    }, 1000);
+}
+</script>
+
+
+
+
+{% endblock content %}

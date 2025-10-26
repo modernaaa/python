@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<header role="banner" id="home-header" class="main_header_daily">
+    <div class="gnb">
+    <!-- logo -->
+    <h1><span class="btn_logo"><img src="{% static 'logo.png' %}"></span></h1>
+	<!-- //logo -->
+    </div>
+    <nav class="" style="top: 0px;">
+        <ul role="navigation" class="lnb NE=a:mnb" id="lnbMenu">
+            {% url 'home' as home_url %}
+            <li class="menu1 {% if request.path == home_url %}on{% endif %}" data-menu-name="home">
+                <a href="{{ home_url }}" class="_btnLnbHome NPI=a:home,g:en_en">
+                    {% if request.path == home_url %}
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(144, 61, 216)" class="bi bi-house-door-fill" viewBox="0 0 16 16">
+                            <path d="M6.5 14.5v-3.505c0-.245.25-.495.5-.495h2c.25 0 .5.25.5.5v3.5a.5.5 0 0 0 .5.5h4a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.146-.354L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293L8.354 1.146a.5.5 0 0 0-.708 0l-6 6A.5.5 0 0 0 1.5 7.5v7a.5.5 0 0 0 .5.5h4a.5.5 0 0 0 .5-.5"/>
+                        </svg>
+                    {% else %}
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-house-door" viewBox="0 0 16 16">
+                            <path d="M8.354 1.146a.5.5 0 0 0-.708 0l-6 6A.5.5 0 0 0 1.5 7.5v7a.5.5 0 0 0 .5.5h4.5a.5.5 0 0 0 .5-.5v-4h2v4a.5.5 0 0 0 .5.5H14a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.146-.354L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293zM2.5 14V7.707l5.5-5.5 5.5 5.5V14H10v-4a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5v4z"/>
+                        </svg>
+                    {% endif %}
+                </a>
+            </li>
+            
+
+            {% url 'comics' as comics_url %}
+            <li class="menu2 {% if request.path == comics_url %}on{% endif %}" data-menu-name="originals">
+                <a href="{{ comics_url }}" class="NPI=a:daily,g:en_en">
+                    {% if request.path == comics_url %}
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(144, 61, 216)" class="bi bi-layers-fill" viewBox="0 0 16 16">
+                            <path d="M7.765 1.559a.5.5 0 0 1 .47 0l7.5 4a.5.5 0 0 1 0 .882l-7.5 4a.5.5 0 0 1-.47 0l-7.5-4a.5.5 0 0 1 0-.882z"/>
+                            <path d="m2.125 8.567-1.86.992a.5.5 0 0 0 0 .882l7.5 4a.5.5 0 0 0 .47 0l7.5-4a.5.5 0 0 0 0-.882l-1.86-.992-5.17 2.756a1.5 1.5 0 0 1-1.41 0z"/>
+                        </svg>
+                    {% else %}
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-layers" viewBox="0 0 16 16">
+                            <path d="M8.235 1.559a.5.5 0 0 0-.47 0l-7.5 4a.5.5 0 0 0 0 .882L3.188 8 .264 9.559a.5.5 0 0 0 0 .882l7.5 4a.5.5 0 0 0 .47 0l7.5-4a.5.5 0 0 0 0-.882L12.813 8l2.922-1.559a.5.5 0 0 0 0-.882zm3.515 7.008L14.438 10 8 13.433 1.562 10 4.25 8.567l3.515 1.874a.5.5 0 0 0 .47 0zM8 9.433 1.562 6 8 2.567 14.438 6z"/>
+                        </svg>
+                    {% endif %}
+                </a>
+            </li>
+            
+
+            {% url 'favorite' as favorite_url %}
+            <li class="menu4 {% if request.path == favorite_url %}on{% endif %}" data-menu-name="my">
+                <a href="{{ favorite_url }}" class="NPI=a:my,g:en_en">
+                    {% if request.path == favorite_url %}
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(144, 61, 216)" class="bi bi-person-fill" viewBox="0 0 16 16">
+                            <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/>
+                        </svg>
+                    {% else %}
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-person" viewBox="0 0 16 16">
+                            <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z"/>
+                        </svg>
+                    {% endif %}
+                </a>
+            </li>
+            
+        </ul>
+        <ul class="sub_my NE=a:myw" id="mySubTab">
+	
+            <div class="eg-flick-viewport" style="position: relative; z-index: 2000; overflow: hidden; min-height: 100%; width: 100%; touch-action: pan-y; user-select: none; height: 40px;">
+                <div class="eg-flick-camera" style="width: 100%; height: 100%; will-change: transform; transform: translate3d(0px, 0px, 0px);">
+                    <!-- <li class="eg-flick-panel" style="position: absolute; left: 0px;">
+                        <a href="https://m.webtoons.com/en/recent" class="NPI=a:recents,g:en_en">
+                            RECENT
+                        </a>
+                    </li> -->
+                    <li class="on flick-panel" style="position: absolute; left: 125px;">
+                        <a href="https://m.webtoons.com/en/favorite" class="NPI=a:favorites,g:en_en">
+                            دنبال شده
+                        </a>
+                    </li>
+                    <!-- <li class="eg-flick-panel" style="position: absolute; left: 250px;">
+                        <a href="https://m.webtoons.com/en/mycreator" class="NPI=a:creator,g:en_en">
+                            CREATORS
+                        </a>
+                    </li> -->
+                    <!-- <li class="eg-flick-panel" style="position: absolute; left: 375px;">
+                        <a href="https://m.webtoons.com/en/mycomment" class="NPI=a:comments,g:en_en">
+                            COMMENTS
+                        </a>
+                    </li> -->
+                </div>
+            </div>
+        </ul>
+    </nav>
+</header>
+
+<div id="ct" role="main">
+    <!-- <div class="valign_box my_data_none" id="emptyList" style="display: none; height: 584px;">
+        <div class="col">
+            <span class="logo"><span class="u_vc">WEBTOON</span></span>
+            <p class="dsc">No Subscriptions.<br><br>You haven’t subscribed to any series.<br>Subscribe to your favorite series.<br>For every title added to your list,<br>we’ll notify you whenever new episodes are updated.</p>
+        </div>
+    </div> -->
+    <div class="my_tool" id="tool">
+        <span class="total"><strong id="totalCount">{{saved_comics.count}}</strong> مجموعه</span>
+        <!-- <span class="delete">
+            <a href="#" class="btn_del N=a:myf.del,g:en_en" id="btnDelete">Delete</a>
+            <a href="#" class="btn_alldel N=a:myf.delall,g:en_en" id="btnDeleteAll">Delete All</a>
+        </span> -->
+    </div>
+    <ul class="lst_type3 v2" id="itemList">
+        {% for comic in saved_comics %}
+        <li>
+            <div class="row">
+                            <a href="{% url 'comic' comic.id %}" class="NPI=a:list,i:2154,r:1,g:en_en">
+                        <div class="icon_area"> 
+                        </div>
+                        <div class="col pic"><img src="{{ comic.mobile_image.url }}" width="100%" alt="{{ comic.title }}"></div>
+                        <div class="col info">
+                                <p class="subj"><span class="ellipsis">{{ comic.title }}</span></p>
+                            <p class="date">                        
+                                {% if comic.jalali_latest_episode_date %}
+                                به‌روزرسانی شده<br>{{ comic.jalali_latest_episode_date }}
+                            {% else %}
+                                به‌روزرسانی نشده
+                            {% endif %}</p>
+                        </div>
+                        </a>
+                        <!-- <label class="col chk">
+                            <input type="checkbox" name="chkdel" id="w_2154" class="input_chk">
+                        </label> -->
+            </div>
+        </li>
+        {% empty %}
+        <li>هیچ مجموعه ای را دنبال نکرده اید.</li>
+        {% endfor %}
+    </ul>
+</div>
+
+{% include 'footer.html' %}
+{% endblock %}

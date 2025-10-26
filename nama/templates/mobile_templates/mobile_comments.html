@@ -1,0 +1,359 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+                        <!-- Modal Structure -->
+                        <div id="reportModal" class="modal">
+                            <div class="modal-content">
+                                <span class="close" onclick="closeReportModal()">&times;</span>
+                                <h2>گزارش</h2>
+                                <p>دلیلی را انتخاب کنید:</p>
+                                <select id="report_reason">
+                                    <option value="">دلیلی را انتخاب کنید</option>
+                                    <option value="محتوای غیر اخلاقی">محتوای غیر اخلاقی</option>
+                                    <option value="نظرات غیرمرتبط">نظرات غیرمرتبط</option>
+                                    <option value="تخلف از قوانین">تخلف از قوانین</option>
+                                    <option value="خودآزاری">خودآزاری</option>
+                                    <option value="محتوای توهین‌آمیز">محتوای توهین‌آمیز</option>
+                                    <option value="اسپویل">اسپویل</option>
+                                    <option value="دیگر موارد">دیگر موارد</option>
+                                </select>
+                                <button class="report" onclick="submitReport()">ثبت گزارش</button>
+                            </div>
+                        </div>
+<div class="wrap NE=a:com" id="wrap">
+    <header role="banner" id="header" class="sub_header3 comment">
+        <h1>
+            <a>دیدگاه ها 
+                <span class="cmt_num _commentCount">{{ total_comments }}</span>
+            </a>
+        </h1>
+        <a href="{% url 'episode' episode.comic.id episode.episode_number %}" class="btn_prev NPI=a:back,g:en_en">
+            <span class="u_vc">previous</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="#fff" class="bi bi-chevron-left" viewBox="0 0 16 16">
+                <path fill-rule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0"/>
+              </svg>
+        </a>
+        <a href="{% url 'comic' episode.comic.id %}" class="btn_list1 _btnList">
+            <span class="u_vc">list</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="#fff" class="bi bi-list-ul" viewBox="0 0 16 16">
+                <path fill-rule="evenodd" d="M5 11.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5m-3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2m0 4a1 1 0 1 0 0-2 1 1 0 0 0 0 2m0 4a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/>
+              </svg>
+        </a>
+    </header>
+    <div id="ct" role="main" class="ct_type1">
+        <div class="comment_module">
+            <section class="comment">
+                <div class="comment_form_folder_mobile">
+                    {% if user.is_authenticated %}
+                        {% if commentform %}
+                        <form id="commentForm" method="POST" action="{% url 'comment_sent' comic.id episode.episode_number %}" autocomplete="off">
+                                {% csrf_token %}
+                                <div class="form_group">
+
+                                    <textarea id="commentInput" name="body" class="comment_form" placeholder=" دیدگاه خود را وارد کنید" required maxlength="500"></textarea>
+                                    <button type="submit" id="submitButton" class="button_form">
+                                        <svg xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 511 512.32" width="18" height="18">
+                                            <path fill="#fff" d="M9.72 185.88L489.19 1.53c3.64-1.76 7.96-2.08 12.03-.53 7.83 2.98 11.76 11.74 8.78 19.57L326.47 502.56h-.02c-1.33 3.49-3.94 6.5-7.57 8.25-7.54 3.63-16.6 .47-20.23-7.06l-73.78-152.97 146.67-209.97-209.56 146.3L8.6 213.64a15.117 15.117 0 01-7.6-8.25c-2.98-7.79 .93-16.53 8.72-19.51z"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </form>
+                        {% endif %}
+                    {% else %}
+                        <div class="form_group">
+                            <a href="{% url 'login' %}">
+                                <div name="body" class="comment_form"><p>لطفا برای ثبت دیدگاه وارد شوید</p></div>
+                                <a class="button_form" href="{% url 'login' %}">
+                                            <svg xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 511 512.32" width="18" height="18">
+                                                <path fill="#fff" d="M9.72 185.88L489.19 1.53c3.64-1.76 7.96-2.08 12.03-.53 7.83 2.98 11.76 11.74 8.78 19.57L326.47 502.56h-.02c-1.33 3.49-3.94 6.5-7.57 8.25-7.54 3.63-16.6 .47-20.23-7.06l-73.78-152.97 146.67-209.97-209.56 146.3L8.6 213.64a15.117 15.117 0 01-7.6-8.25c-2.98-7.79 .93-16.53 8.72-19.51z"/>
+                                            </svg>
+                                </a>
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <ul class="comment_list"  id="comments-container" data-comic-id="{{ comic.id }}" data-episode-number="{{ episode.episode_number }}">
+                    {% for comment in comments %}
+                    <li class="comment_item">
+                        <div class="comment_item_cont">
+                            <div class="comment_item_header">
+                                <div class="comment_item_header_username">
+                                    <span class="comment_item_header_name">{{ comment.author.username }}</span>
+                                </div>
+                                <time class="comment_item_header_created">{{ comment.jalali_created|default:"تاریخی ثبت نشده است" }}</time>
+                            </div>
+                            {% if user.is_authenticated and comment.author == user %}
+                            <button class="comment_menu" onclick="toggleMenu(event)">
+                                <svg class="wcc_VerticalDots__root" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2 17" fill="currentColor">
+                                    <circle cx="1" cy="5.5" r="1"></circle>
+                                    <circle cx="1" cy="10.5" r="1"></circle>
+                                    <circle cx="1" cy="15.5" r="1"></circle>
+                                </svg>
+                            </button>
+                            <div class="dropdown_menu" style="display: none;">
+                                <button class="edit_option" onclick="toggleEdit(event)">ویرایش</button>
+                                <form action="{% url 'delete_comment' comic_id=comment.episode.comic.id pk=comment.id %}" method="POST" class="delete-comment-form">
+                                    {% csrf_token %}
+                                    <button type="button" class="delete_option" onclick="confirmDelete(event, '{{ comment.episode.comic.id }}', '{{ comment.id }}')">حذف</button>
+                                </form>                                    
+                                <button class="cancel_option" onclick="toggleMenu(event)">لغو</button>
+                            </div>
+                            {% else %}
+                    <!-- Button to trigger the dropdown menu -->
+                    <button class="comment_menu" onclick="toggleMenu(event)">
+                        <svg class="wcc_VerticalDots__root" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2 17" fill="currentColor">
+                            <circle cx="1" cy="5.5" r="1"></circle>
+                            <circle cx="1" cy="10.5" r="1"></circle>
+                            <circle cx="1" cy="15.5" r="1"></circle>
+                        </svg>
+                    </button>
+
+                    <!-- Dropdown menu with report and cancel options -->
+                    <div class="dropdown_menu" style="display: none;">
+                        <button class="report_option" onclick="openReportModal(event, '{{ comment.id }}', 'comment')">گزارش</button>
+                        <button class="cancel_option" onclick="toggleMenu(event)">لغو</button>
+                    </div>
+
+
+            
+                            {% endif %}
+                            <div class="comment_body">
+                                <div class="comment_tx_cont">
+                                    <p class="tx_cont">
+                                        <span class="comment_ico">
+                                            <span class="comment_top_ico">
+                                                <span class="top_ico">برتر</span>
+                                            </span>
+                                        </span>
+                                        <span class="comment_text">{{ comment.body }}</span>
+                                    </p>
+                                    <form class="comment_form_folder_mobile edit_form" style="display: none;" method="POST" action="{% url 'edit_comment' comic_id=comment.episode.comic.id pk=comment.id %}" onsubmit="return submitEdit(event, this);">
+                                        {% csrf_token %}
+                                        <div class="form_group">
+                                        <textarea id="editCommentInput" name="body" class="comment_form" placeholder=" دیدگاه خود را وارد کنید" required maxlength="500">{{ comment.body }}</textarea>
+                                        <div class="button_group">
+                                            <button type="button" class="button_cancle_form" onclick="cancelEdit(event)">
+                                                <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="34" height="34" viewBox="0 0 122.881 122.88" enable-background="new 0 0 122.881 122.88" xml:space="preserve" fill="currentColor"><g><path fill-rule="evenodd" clip-rule="evenodd" d="M61.44,0c33.933,0,61.441,27.507,61.441,61.439 c0,33.933-27.508,61.44-61.441,61.44C27.508,122.88,0,95.372,0,61.439C0,27.507,27.508,0,61.44,0L61.44,0z M81.719,36.226 c1.363-1.363,3.572-1.363,4.936,0c1.363,1.363,1.363,3.573,0,4.936L66.375,61.439l20.279,20.278c1.363,1.363,1.363,3.573,0,4.937 c-1.363,1.362-3.572,1.362-4.936,0L61.44,66.376L41.162,86.654c-1.362,1.362-3.573,1.362-4.936,0c-1.363-1.363-1.363-3.573,0-4.937 l20.278-20.278L36.226,41.162c-1.363-1.363-1.363-3.573,0-4.936c1.363-1.363,3.573-1.363,4.936,0L61.44,56.504L81.719,36.226 L81.719,36.226z"/></g></svg>
+                                            </button>
+                                            <button type="submit" id="submitEditButton" class="button_form">
+                                                <svg xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 511 512.32" width="18" height="18">
+                                                    <path fill="#fff" d="M9.72 185.88L489.19 1.53c3.64-1.76 7.96-2.08 12.03-.53 7.83 2.98 11.76 11.74 8.78 19.57L326.47 502.56h-.02c-1.33 3.49-3.94 6.5-7.57 8.25-7.54 3.63-16.6 .47-20.23-7.06l-73.78-152.97 146.67-209.97-209.56 146.3L8.6 213.64a15.117 15.117 0 01-7.6-8.25c-2.98-7.79 .93-16.53 8.72-19.51z"/>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                        </div>
+                                    </form>                                        
+                                    
+                                </div>
+                            </div>
+                            <div class="comment_item_action">
+                                {% if comment.replies.count %}
+                                <button class="reply_folder" onclick="toggleReplies(event, '{{ comment.id }}')"> {{ comment.total_replies }} پاسخ </button>
+                                {% else %}
+                                <button class="reply_folder" onclick="toggleReplies(event, '{{ comment.id }}')"> پاسخ </button>
+                                {% endif %}
+                                <div class="comment_reaction">
+                                {% if comment.author == user %}
+                                <button class="comment_like" data-comment-id="{{ comment.id }}"><svg class="wcc_UpvoteIcon__root" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 11 10" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M9.65217 8.87755L10.9841 4.73723C11.0986 4.01213 10.5815 3.33426 9.82517 3.21809C9.75195 3.20362 9.67773 3.19468 9.60295 3.19149H6.27286L6.68028 1.55138L6.6804 1.54074C6.79117 0.679894 6.40485 0.00340426 5.38878 0C5.23134 0.000212766 5.14212 0.0877659 5.03435 0.234043L3.08653 3.21574C3.04764 3.26489 3.01831 3.32032 2.99998 3.37947V9.59894C2.99998 9.82234 3.28986 10 3.52329 10H8.28767C8.96986 10.0005 9.43296 9.53585 9.65217 8.87755ZM0.5 3.3C0.223858 3.3 0 3.52386 0 3.8V9.3C0 9.57615 0.223858 9.8 0.5 9.8H1.3C1.57614 9.8 1.8 9.57615 1.8 9.3V3.8C1.8 3.52386 1.57614 3.3 1.3 3.3H0.5Z"></path></svg>{{ comment.likes.count }}</button>
+                                <button class="comment_dislike" data-comment-id="{{ comment.id }}"><svg class="wcc_DownvoteIcon__root" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 11 11" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.34781 1.62245L0.0158577 5.76277C-0.0985823 6.48787 0.418509 7.16574 1.17481 7.28191C1.24803 7.29638 1.32225 7.30532 1.39703 7.30851H4.72712L4.31969 8.94862L4.31958 8.95926C4.20881 9.82011 4.59513 10.4966 5.6112 10.5C5.76864 10.4998 5.85786 10.4122 5.96563 10.266L7.91345 7.28426C7.95234 7.23511 7.98167 7.17968 8 7.12053V0.901064C8 0.67766 7.71012 0.5 7.47669 0.5H2.71231C2.03012 0.499468 1.56702 0.964149 1.34781 1.62245ZM10.5 7.2C10.7761 7.2 11 6.97614 11 6.7V1.2C11 0.923858 10.7761 0.7 10.5 0.7H9.7C9.42386 0.7 9.2 0.923858 9.2 1.2V6.7C9.2 6.97614 9.42386 7.2 9.7 7.2H10.5Z"></path></svg>{{ comment.dislikes.count }}</button>
+                                    {% else %}
+                                    {% if user in comment.likes.all %}
+                                    <button class="comment_like liked" data-comment-id="{{ comment.id }}"><svg class="wcc_UpvoteIcon__root" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 11 10" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M9.65217 8.87755L10.9841 4.73723C11.0986 4.01213 10.5815 3.33426 9.82517 3.21809C9.75195 3.20362 9.67773 3.19468 9.60295 3.19149H6.27286L6.68028 1.55138L6.6804 1.54074C6.79117 0.679894 6.40485 0.00340426 5.38878 0C5.23134 0.000212766 5.14212 0.0877659 5.03435 0.234043L3.08653 3.21574C3.04764 3.26489 3.01831 3.32032 2.99998 3.37947V9.59894C2.99998 9.82234 3.28986 10 3.52329 10H8.28767C8.96986 10.0005 9.43296 9.53585 9.65217 8.87755ZM0.5 3.3C0.223858 3.3 0 3.52386 0 3.8V9.3C0 9.57615 0.223858 9.8 0.5 9.8H1.3C1.57614 9.8 1.8 9.57615 1.8 9.3V3.8C1.8 3.52386 1.57614 3.3 1.3 3.3H0.5Z"></path></svg>{{ comment.likes.count }}</button>
+                                    {% else %}
+                                    <button class="comment_like" data-comment-id="{{ comment.id }}"><svg class="wcc_UpvoteIcon__root" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 11 10" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M9.65217 8.87755L10.9841 4.73723C11.0986 4.01213 10.5815 3.33426 9.82517 3.21809C9.75195 3.20362 9.67773 3.19468 9.60295 3.19149H6.27286L6.68028 1.55138L6.6804 1.54074C6.79117 0.679894 6.40485 0.00340426 5.38878 0C5.23134 0.000212766 5.14212 0.0877659 5.03435 0.234043L3.08653 3.21574C3.04764 3.26489 3.01831 3.32032 2.99998 3.37947V9.59894C2.99998 9.82234 3.28986 10 3.52329 10H8.28767C8.96986 10.0005 9.43296 9.53585 9.65217 8.87755ZM0.5 3.3C0.223858 3.3 0 3.52386 0 3.8V9.3C0 9.57615 0.223858 9.8 0.5 9.8H1.3C1.57614 9.8 1.8 9.57615 1.8 9.3V3.8C1.8 3.52386 1.57614 3.3 1.3 3.3H0.5Z"></path></svg>{{ comment.likes.count }}</button>
+                                    {% endif %}
+                                    {% if user in comment.dislikes.all %}
+                                    <button class="comment_dislike disliked" data-comment-id="{{ comment.id }}"><svg class="wcc_DownvoteIcon__root" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 11 11" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.34781 1.62245L0.0158577 5.76277C-0.0985823 6.48787 0.418509 7.16574 1.17481 7.28191C1.24803 7.29638 1.32225 7.30532 1.39703 7.30851H4.72712L4.31969 8.94862L4.31958 8.95926C4.20881 9.82011 4.59513 10.4966 5.6112 10.5C5.76864 10.4998 5.85786 10.4122 5.96563 10.266L7.91345 7.28426C7.95234 7.23511 7.98167 7.17968 8 7.12053V0.901064C8 0.67766 7.71012 0.5 7.47669 0.5H2.71231C2.03012 0.499468 1.56702 0.964149 1.34781 1.62245ZM10.5 7.2C10.7761 7.2 11 6.97614 11 6.7V1.2C11 0.923858 10.7761 0.7 10.5 0.7H9.7C9.42386 0.7 9.2 0.923858 9.2 1.2V6.7C9.2 6.97614 9.42386 7.2 9.7 7.2H10.5Z"></path></svg>{{ comment.dislikes.count }}</button>
+                                    {% else %}
+                                    <button class="comment_dislike" data-comment-id="{{ comment.id }}"><svg class="wcc_DownvoteIcon__root" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 11 11" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.34781 1.62245L0.0158577 5.76277C-0.0985823 6.48787 0.418509 7.16574 1.17481 7.28191C1.24803 7.29638 1.32225 7.30532 1.39703 7.30851H4.72712L4.31969 8.94862L4.31958 8.95926C4.20881 9.82011 4.59513 10.4966 5.6112 10.5C5.76864 10.4998 5.85786 10.4122 5.96563 10.266L7.91345 7.28426C7.95234 7.23511 7.98167 7.17968 8 7.12053V0.901064C8 0.67766 7.71012 0.5 7.47669 0.5H2.71231C2.03012 0.499468 1.56702 0.964149 1.34781 1.62245ZM10.5 7.2C10.7761 7.2 11 6.97614 11 6.7V1.2C11 0.923858 10.7761 0.7 10.5 0.7H9.7C9.42386 0.7 9.2 0.923858 9.2 1.2V6.7C9.2 6.97614 9.42386 7.2 9.7 7.2H10.5Z"></path></svg>{{ comment.dislikes.count }}</button>
+                                    {% endif %}
+                                {% endif %}
+                                </div>
+                            </div>
+                            <div class="reply" id="replies-{{ comment.id }}" style="display: none;">
+                                <ul class="comment_list" id="reply-list-{{ comment.id }}">
+                                    {% for reply in comment.replies_list|slice:":10" %}
+                                    <li class="comment_item comment_item_replied">
+                                        <div class="comment_item_cont">
+                                            <svg class="wcc_BottomLeftCornerIcon__root wcc_CommentItem__corner" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8" width="7" height="7" fill="none"><path d="M1 0.5V7.5H8" stroke="currentColor"></path></svg>
+                                            <div class="comment_item_header">
+                                                <div class="comment_item_header_username">
+                                                    <span class="comment_item_header_name">{{ reply.author.username }}</span>
+                                                </div>
+                                                <time class="comment_item_header_created">{{ reply.jalali_created|default:"تاریخی ثبت نشده است" }}</time>
+                                            </div>
+                                            {% if user.is_authenticated and reply.author == user %}
+                                            <button class="comment_menu" onclick="toggleMenu(event)">
+                                                <svg class="wcc_VerticalDots__root" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2 17" fill="currentColor">
+                                                    <circle cx="1" cy="5.5" r="1"></circle>
+                                                    <circle cx="1" cy="10.5" r="1"></circle>
+                                                    <circle cx="1" cy="15.5" r="1"></circle>
+                                                </svg>
+                                            </button>
+                                            <div class="dropdown_menu" style="display: none;">
+                                                <button class="edit_option" onclick="toggleEdit(event)">ویرایش</button>
+                                                <form action="{% url 'delete_reply' reply.id %}" method="POST" class="delete-reply-form">
+                                                    {% csrf_token %}
+                                                    <button type="button" class="delete_option" onclick="confirmDeleteReply(event, '{{ reply.comment.episode.comic.id }}', '{{ reply.id }}')">حذف</button>
+                                                </form>
+                                                <button class="cancel_option" onclick="toggleMenu(event)">لغو</button>
+                                            </div>
+                                            {% else %}
+                                    <!-- Button to trigger the dropdown menu -->
+                                    <button class="comment_menu" onclick="toggleMenu(event)">
+                                        <svg class="wcc_VerticalDots__root" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2 17" fill="currentColor">
+                                            <circle cx="1" cy="5.5" r="1"></circle>
+                                            <circle cx="1" cy="10.5" r="1"></circle>
+                                            <circle cx="1" cy="15.5" r="1"></circle>
+                                        </svg>
+                                    </button>
+            
+                                    <!-- Dropdown menu with report and cancel options -->
+                                    <div class="dropdown_menu" style="display: none;">
+                                        <button class="report_option" onclick="openReportModal(event, '{{ reply.id }}', 'reply')">گزارش</button>
+                                        <button class="cancel_option" onclick="toggleMenu(event)">لغو</button>
+                                    </div>
+                            
+                                        {% endif %}
+                                        <div class="comment_body">
+                                            <div class="comment_tx_cont">
+                                                <p class="tx_cont">
+                                                    <span class="comment_text">{{ reply.body }}</span>
+                                                </p>
+                                                <form class="comment_form_folder edit_form edit_form_reply" style="display: none;" method="POST" action="{% url 'edit_reply' reply.id %}" onsubmit="return submitEdit(event, this);">
+                                                    {% csrf_token %}
+                                                    <div class="form_group">
+                                                    <textarea id="editCommentInput" name="body" class="comment_form" placeholder=" دیدگاه خود را وارد کنید" required maxlength="500">{{ reply.body }}</textarea>
+                                                    <div class="button_group">
+                                                        <button type="button" class="button_cancle_form" onclick="cancelEdit(event)">
+                                                            <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="34" height="34" viewBox="0 0 122.881 122.88" enable-background="new 0 0 122.881 122.88" xml:space="preserve" fill="currentColor"><g><path fill-rule="evenodd" clip-rule="evenodd" d="M61.44,0c33.933,0,61.441,27.507,61.441,61.439 c0,33.933-27.508,61.44-61.441,61.44C27.508,122.88,0,95.372,0,61.439C0,27.507,27.508,0,61.44,0L61.44,0z M81.719,36.226 c1.363-1.363,3.572-1.363,4.936,0c1.363,1.363,1.363,3.573,0,4.936L66.375,61.439l20.279,20.278c1.363,1.363,1.363,3.573,0,4.937 c-1.363,1.362-3.572,1.362-4.936,0L61.44,66.376L41.162,86.654c-1.362,1.362-3.573,1.362-4.936,0c-1.363-1.363-1.363-3.573,0-4.937 l20.278-20.278L36.226,41.162c-1.363-1.363-1.363-3.573,0-4.936c1.363-1.363,3.573-1.363,4.936,0L61.44,56.504L81.719,36.226 L81.719,36.226z"/></g></svg>
+                                                        </button>
+                                                        <button type="submit" id="submitEditButton" class="button_form">
+                                                            <svg xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 511 512.32" width="18" height="18">
+                                                                <path fill="#fff" d="M9.72 185.88L489.19 1.53c3.64-1.76 7.96-2.08 12.03-.53 7.83 2.98 11.76 11.74 8.78 19.57L326.47 502.56h-.02c-1.33 3.49-3.94 6.5-7.57 8.25-7.54 3.63-16.6 .47-20.23-7.06l-73.78-152.97 146.67-209.97-209.56 146.3L8.6 213.64a15.117 15.117 0 01-7.6-8.25c-2.98-7.79 .93-16.53 8.72-19.51z"/>
+                                                            </svg>
+                                                        </button>
+                                                    </div>
+                                                    </div>
+                                                </form>
+                                                
+                                            </div>
+                                        </div>
+                                        <div class="comment_item_action">
+                                            <div class="comment_reaction">
+                                            {% if reply.author == user %}
+                                            <button class="reply_like" data-reply-id="{{ reply.id }}"><svg class="wcc_UpvoteIcon__root" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 11 10" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M9.65217 8.87755L10.9841 4.73723C11.0986 4.01213 10.5815 3.33426 9.82517 3.21809C9.75195 3.20362 9.67773 3.19468 9.60295 3.19149H6.27286L6.68028 1.55138L6.6804 1.54074C6.79117 0.679894 6.40485 0.00340426 5.38878 0C5.23134 0.000212766 5.14212 0.0877659 5.03435 0.234043L3.08653 3.21574C3.04764 3.26489 3.01831 3.32032 2.99998 3.37947V9.59894C2.99998 9.82234 3.28986 10 3.52329 10H8.28767C8.96986 10.0005 9.43296 9.53585 9.65217 8.87755ZM0.5 3.3C0.223858 3.3 0 3.52386 0 3.8V9.3C0 9.57615 0.223858 9.8 0.5 9.8H1.3C1.57614 9.8 1.8 9.57615 1.8 9.3V3.8C1.8 3.52386 1.57614 3.3 1.3 3.3H0.5Z"></path></svg>{{ reply.likes.count }}</button>
+                                            <button class="reply_dislike" data-reply-id="{{ reply.id }}"><svg class="wcc_DownvoteIcon__root" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 11 11" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.34781 1.62245L0.0158577 5.76277C-0.0985823 6.48787 0.418509 7.16574 1.17481 7.28191C1.24803 7.29638 1.32225 7.30532 1.39703 7.30851H4.72712L4.31969 8.94862L4.31958 8.95926C4.20881 9.82011 4.59513 10.4966 5.6112 10.5C5.76864 10.4998 5.85786 10.4122 5.96563 10.266L7.91345 7.28426C7.95234 7.23511 7.98167 7.17968 8 7.12053V0.901064C8 0.67766 7.71012 0.5 7.47669 0.5H2.71231C2.03012 0.499468 1.56702 0.964149 1.34781 1.62245ZM10.5 7.2C10.7761 7.2 11 6.97614 11 6.7V1.2C11 0.923858 10.7761 0.7 10.5 0.7H9.7C9.42386 0.7 9.2 0.923858 9.2 1.2V6.7C9.2 6.97614 9.42386 7.2 9.7 7.2H10.5Z"></path></svg>{{ reply.dislikes.count }}</button>
+                                                {% else %}
+                                                {% if user in reply.likes.all %}
+                                                <button class="reply_like  liked" data-reply-id="{{ reply.id }}"><svg class="wcc_UpvoteIcon__root" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 11 10" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M9.65217 8.87755L10.9841 4.73723C11.0986 4.01213 10.5815 3.33426 9.82517 3.21809C9.75195 3.20362 9.67773 3.19468 9.60295 3.19149H6.27286L6.68028 1.55138L6.6804 1.54074C6.79117 0.679894 6.40485 0.00340426 5.38878 0C5.23134 0.000212766 5.14212 0.0877659 5.03435 0.234043L3.08653 3.21574C3.04764 3.26489 3.01831 3.32032 2.99998 3.37947V9.59894C2.99998 9.82234 3.28986 10 3.52329 10H8.28767C8.96986 10.0005 9.43296 9.53585 9.65217 8.87755ZM0.5 3.3C0.223858 3.3 0 3.52386 0 3.8V9.3C0 9.57615 0.223858 9.8 0.5 9.8H1.3C1.57614 9.8 1.8 9.57615 1.8 9.3V3.8C1.8 3.52386 1.57614 3.3 1.3 3.3H0.5Z"></path></svg>{{ reply.likes.count }}</button>
+                                                {% else %}
+                                                <button class="reply_like" data-reply-id="{{ reply.id }}"><svg class="wcc_UpvoteIcon__root" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 11 10" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M9.65217 8.87755L10.9841 4.73723C11.0986 4.01213 10.5815 3.33426 9.82517 3.21809C9.75195 3.20362 9.67773 3.19468 9.60295 3.19149H6.27286L6.68028 1.55138L6.6804 1.54074C6.79117 0.679894 6.40485 0.00340426 5.38878 0C5.23134 0.000212766 5.14212 0.0877659 5.03435 0.234043L3.08653 3.21574C3.04764 3.26489 3.01831 3.32032 2.99998 3.37947V9.59894C2.99998 9.82234 3.28986 10 3.52329 10H8.28767C8.96986 10.0005 9.43296 9.53585 9.65217 8.87755ZM0.5 3.3C0.223858 3.3 0 3.52386 0 3.8V9.3C0 9.57615 0.223858 9.8 0.5 9.8H1.3C1.57614 9.8 1.8 9.57615 1.8 9.3V3.8C1.8 3.52386 1.57614 3.3 1.3 3.3H0.5Z"></path></svg>{{ reply.likes.count }}</button>
+                                                {% endif %}
+                                                {% if user in reply.dislikes.all %}
+                                                <button class="reply_dislike disliked" data-reply-id="{{ reply.id }}"><svg class="wcc_DownvoteIcon__root" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 11 11" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.34781 1.62245L0.0158577 5.76277C-0.0985823 6.48787 0.418509 7.16574 1.17481 7.28191C1.24803 7.29638 1.32225 7.30532 1.39703 7.30851H4.72712L4.31969 8.94862L4.31958 8.95926C4.20881 9.82011 4.59513 10.4966 5.6112 10.5C5.76864 10.4998 5.85786 10.4122 5.96563 10.266L7.91345 7.28426C7.95234 7.23511 7.98167 7.17968 8 7.12053V0.901064C8 0.67766 7.71012 0.5 7.47669 0.5H2.71231C2.03012 0.499468 1.56702 0.964149 1.34781 1.62245ZM10.5 7.2C10.7761 7.2 11 6.97614 11 6.7V1.2C11 0.923858 10.7761 0.7 10.5 0.7H9.7C9.42386 0.7 9.2 0.923858 9.2 1.2V6.7C9.2 6.97614 9.42386 7.2 9.7 7.2H10.5Z"></path></svg>{{ reply.dislikes.count }}</button>
+                                                {% else %}
+                                                <button class="reply_dislike" data-reply-id="{{ reply.id }}"><svg class="wcc_DownvoteIcon__root" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 11 11" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.34781 1.62245L0.0158577 5.76277C-0.0985823 6.48787 0.418509 7.16574 1.17481 7.28191C1.24803 7.29638 1.32225 7.30532 1.39703 7.30851H4.72712L4.31969 8.94862L4.31958 8.95926C4.20881 9.82011 4.59513 10.4966 5.6112 10.5C5.76864 10.4998 5.85786 10.4122 5.96563 10.266L7.91345 7.28426C7.95234 7.23511 7.98167 7.17968 8 7.12053V0.901064C8 0.67766 7.71012 0.5 7.47669 0.5H2.71231C2.03012 0.499468 1.56702 0.964149 1.34781 1.62245ZM10.5 7.2C10.7761 7.2 11 6.97614 11 6.7V1.2C11 0.923858 10.7761 0.7 10.5 0.7H9.7C9.42386 0.7 9.2 0.923858 9.2 1.2V6.7C9.2 6.97614 9.42386 7.2 9.7 7.2H10.5Z"></path></svg>{{ reply.dislikes.count }}</button>
+                                                {% endif %}
+                                            {% endif %}
+                                            </div>
+                                        </div>
+                                        </div>
+                                    </li>
+                                    {% endfor %}
+                                </ul>
+
+                                    <div class="comment_more comment_more_reply">
+                                        {% if comment.total_replies > 10 %}
+                                        <button class="more" data-comment-id="{{ comment.id }}" data-offset="10">
+                                            <span>بیشتر</span>
+                                            <svg class="comment_more_ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 11" fill="#999999">
+                                                <path fill-rule="evenodd" clip-rule="evenodd" d="M4.99996 6.74232L1.25764 3L0.416626 3.84102L4.99996 8.42435L9.58329 3.84102L8.74228 3L4.99996 6.74232Z"></path>
+                                            </svg>
+                                        </button>
+                                        <div class="loader" style="display: none;">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" overflow="visible" fill="#868686" stroke="none" class="comment_more_progress">
+                                                <defs>
+                                                    <circle id="loader" r="4" cx="50" cy="50" transform="translate(0 -30)"/>
+                                                </defs>  
+                                                <use xlink:href="#loader" transform="rotate(36 50 50)">
+                                                    <animate attributeName="opacity" values="0;1;0" dur="1s" begin="0.10s" repeatCount="indefinite"></animate>
+                                                </use>
+                                            </svg>
+                                        </div>
+                                        {% endif %}
+                                    </div>
+
+
+                                <div class="comment_form_folder comment_form_folder_reply">
+                                    {% if user.is_authenticated %}
+                                        <svg class="wcc_BottomLeftCornerIcon__root wcc_Editor__bottomLeftCornerIcon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8" width="7" height="7" fill="none"><path d="M1 0.5V7.5H8" stroke="currentColor"></path></svg>
+                                            <form method="POST" action="{% url 'reply_sent' comment.id %}" autocomplete="off">
+                                                {% csrf_token %}
+                                                <div class="form_group">
+            
+                                                    <textarea id="commentInput" name="body" class="comment_form" placeholder=" دیدگاه خود را وارد کنید" required maxlength="500"></textarea>
+                                                    <button type="submit" id="submitButton" class="button_form">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 511 512.32" width="18" height="18">
+                                                            <path fill="#fff" d="M9.72 185.88L489.19 1.53c3.64-1.76 7.96-2.08 12.03-.53 7.83 2.98 11.76 11.74 8.78 19.57L326.47 502.56h-.02c-1.33 3.49-3.94 6.5-7.57 8.25-7.54 3.63-16.6 .47-20.23-7.06l-73.78-152.97 146.67-209.97-209.56 146.3L8.6 213.64a15.117 15.117 0 01-7.6-8.25c-2.98-7.79 .93-16.53 8.72-19.51z"/>
+                                                        </svg>
+                                                    </button>
+                                                </div>
+                                            </form>
+                                    {% else %}
+                                        <a href="{% url 'login' %}">
+                                            <textarea name="body" class="comment_form" placeholder="لطفا برای ثبت دیدگاه وارد شوید"></textarea>
+                                            <a class="button_form" href="{% url 'login' %}">
+                                                <svg xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 511 512.32" width="24" height="24">
+                                                    <path fill="#fff" d="M9.72 185.88L489.19 1.53c3.64-1.76 7.96-2.08 12.03-.53 7.83 2.98 11.76 11.74 8.78 19.57L326.47 502.56h-.02c-1.33 3.49-3.94 6.5-7.57 8.25-7.54 3.63-16 .47-20 .23z"/>
+                                                </svg>
+                                            </a>
+                                        </a>
+                                    {% endif %}
+                                </div>
+                                <div class="reply_unfold">
+                                    <button class="unfold" onclick="toggleReplies(event, '{{ comment.id }}')">
+                                        نمایش کمتر<svg class="comment_less_ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 11 7" fill="none" aria-hidden="true"><path d="M10.5 6L5.5 1L0.5 6" stroke-width="1.2"></path></svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    {% endfor %}                        
+                </ul>
+                    {% if has_next %}
+<div class="comment_more">
+    <button class="more" id="load-more" data-offset="10">
+        <span>بیشتر</span>
+        <svg class="comment_more_ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 11" fill="#999999">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M4.99996 6.74232L1.25764 3L0.416626 3.84102L4.99996 8.42435L9.58329 3.84102L8.74228 3L4.99996 6.74232Z"></path>
+        </svg>
+    </button>
+    <div id="loading-icon" style="display: none;">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" overflow="visible" fill="#868686" stroke="none" class="comment_more_progress">
+                        <defs>
+                          <circle id="loader" r="4" cx="50" cy="50" transform="translate(0 -30)"/>
+                        </defs>  
+                         <use xlink:href="#loader" transform="rotate(36 50 50)"><animate attributeName="opacity" values="0;1;0" dur="1s" begin="0.10s" repeatCount="indefinite"></animate></use><use xlink:href="#loader" transform="rotate(72 50 50)"><animate attributeName="opacity" values="0;1;0" dur="1s" begin="0.20s" repeatCount="indefinite"></animate></use><use xlink:href="#loader" transform="rotate(108 50 50)"><animate attributeName="opacity" values="0;1;0" dur="1s" begin="0.30s" repeatCount="indefinite"></animate></use><use xlink:href="#loader" transform="rotate(144 50 50)"><animate attributeName="opacity" values="0;1;0" dur="1s" begin="0.40s" repeatCount="indefinite"></animate></use><use xlink:href="#loader" transform="rotate(180 50 50)"><animate attributeName="opacity" values="0;1;0" dur="1s" begin="0.50s" repeatCount="indefinite"></animate></use><use xlink:href="#loader" transform="rotate(216 50 50)"><animate attributeName="opacity" values="0;1;0" dur="1s" begin="0.60s" repeatCount="indefinite"></animate></use><use xlink:href="#loader" transform="rotate(252 50 50)"><animate attributeName="opacity" values="0;1;0" dur="1s" begin="0.70s" repeatCount="indefinite"></animate></use><use xlink:href="#loader" transform="rotate(288 50 50)"><animate attributeName="opacity" values="0;1;0" dur="1s" begin="0.80s" repeatCount="indefinite"></animate></use><use xlink:href="#loader" transform="rotate(324 50 50)"><animate attributeName="opacity" values="0;1;0" dur="1s" begin="0.90s" repeatCount="indefinite"></animate></use><use xlink:href="#loader" transform="rotate(360 50 50)"><animate attributeName="opacity" values="0;1;0" dur="1s" begin="1.00s" repeatCount="indefinite"></animate></use> 
+                        </svg>
+    </div>
+</div>
+                    {% endif %}
+            </section>
+        </div>
+</div>
+
+    
+<script> 
+    const currentUserId = JSON.parse('{{ user.id|default:0|safe }}');
+    window.currentEpisodeNumber = JSON.parse('{{ current_episode_number|safe }}');
+</script>
+<script>
+    // Ensure these variables are declared only once
+    const comic_id = JSON.parse('{{ comic.id|safe }}');  // Pass comic ID from Django context
+    const episode_number = JSON.parse('{{ episode.episode_number|safe }}');  // Pass episode number from Django context
+</script>
+
+{% endblock %}

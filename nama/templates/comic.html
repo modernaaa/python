@@ -1,0 +1,195 @@
+{% extends 'base.html' %}
+{% load rating_tags %}
+{% block content %}
+{% include 'navbar.html' %}
+<div id="container" role="main" class="bg">
+    <div id="content" class="NE=a:enw">
+<div class="background" style='background: url("{% if comic.background %}{{ comic.background.url }}{% else %} no-repeat; {% endif %}") repeat-x;'>
+</div>
+
+    <div class="comic_detail">
+        <div class="detail_header">
+            <span class="poster">
+                
+                <img src="{% if comic.poster %}{{ comic.poster.url }}{% else %}{% endif %}" height="240px"  alt="">
+            </span>
+            <div class="info">
+                <h2 class="genre {% if comic.genre == 'فانتزی' %}g_fantasy{% elif comic.genre == 'کمدی' %}g_comedy{% elif comic.genre == 'عاشقانه' %}g_romance{% elif comic.genre == 'اکشن' %}g_action{% elif comic.genre == 'درام' %}g_drama{% elif comic.genre == 'ترسناک' %}g_horror{% elif comic.genre == 'علمی تخیلی' %}g_scifi{% elif comic.genre == 'روزمره' %}g_daily{% elif comic.genre == 'ابرقهرمانانه' %}g_superhero{% elif comic.genre == 'ماورایی' %}g_supernatural{% elif comic.genre == 'رازآلود' %}g_mystery{% elif comic.genre == 'ورزشی' %}g_sport{% elif comic.genre == 'تاریخی' %}g_historical{% endif %}">{{ comic.genre }}</h2>
+                <h1 class="subj">{{ comic.title }}</h1>
+            </div>
+            <span class="valign"></span>
+            <div class="subscribe">
+                {% if user in comic.saves.all %}
+                <a href="{% url 'comic_save' comic.id %}" class="btn_favotited text-decoration-none"><svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor" class="bi bi-check" viewBox="0 0 16 16">
+                    <path d="M10.97 4.97a.75.75 0 0 1 1.07 1.05l-3.99 4.99a.75.75 0 0 1-1.08.02L4.324 8.384a.75.75 0 1 1 1.06-1.06l2.094 2.093 3.473-4.425z"/>
+                  </svg></a>
+                {% else %}
+                <a href="{% url 'comic_save' comic.id %}" class="btn_favotite text-decoration-none"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-plus" viewBox="0 0 16 16">
+                    <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4"/>
+                  </svg>دنبال کردن</a>
+                {% endif %}
+            </div>
+        </div>
+        <div class="detail_body" style='background: #fff url("{% if comic.banner %}{{ comic.banner.url }}{% else %} none; {% endif %}")no-repeat  bottom left; background-size: 306px;'>
+            <div class="detail_list">
+        <ul class="episodes_list">
+            {% for episode in episodes %}
+                <li class="episode_item {% if episode.id in read_episode_ids %}read{% endif %}" data-episode-id="{{ episode.id }}">
+                    <a href="{% url 'episode' comic.id episode.episode_number %}" class="episode_link">
+                        <span class="episode_cover">
+                        {% if episode.image %}
+                            <img src="{{ episode.image.url }}" alt="{{ episode.title }}" style="width: 77px; height: 73px;">
+                        {% endif %}
+                        </span>
+                        <span class="episode_title">
+                            <span>{{ episode.title }}</span>
+                    {% if episode.is_recent %}
+                        <em class="tx_up">پخش</em>
+                    {% endif %}
+                        </span>
+                        <span class="episode_date">
+                            {{ episode.jalali_release_date|default:"تاریخی ثبت نشده است" }}
+                        </span>
+                        <span class="episode_like">
+                            <em class="ico_like _btnLike _likeMark"><svg class="svg-icon" style="width: 1.5em; height: 1.5em;vertical-align: middle;fill: currentColor;overflow: hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"><path d="M512 896a42.666667 42.666667 0 0 1-30.293333-12.373333l-331.52-331.946667a224.426667 224.426667 0 0 1 0-315.733333 223.573333 223.573333 0 0 1 315.733333 0L512 282.026667l46.08-46.08a223.573333 223.573333 0 0 1 315.733333 0 224.426667 224.426667 0 0 1 0 315.733333l-331.52 331.946667A42.666667 42.666667 0 0 1 512 896zM308.053333 256a136.533333 136.533333 0 0 0-97.28 40.106667 138.24 138.24 0 0 0 0 194.986666L512 792.746667l301.226667-301.653334a138.24 138.24 0 0 0 0-194.986666 141.653333 141.653333 0 0 0-194.56 0l-76.373334 76.8a42.666667 42.666667 0 0 1-60.586666 0L405.333333 296.106667A136.533333 136.533333 0 0 0 308.053333 256z" /></svg></em>{% if episode.number_of_likes %}{{ episode.number_of_likes }}{% else %} {% endif %}</span>
+                        <span class="episode_number">
+                            #{{ episode.episode_number }}
+                        </span></a>
+                </li>
+            {% empty %}
+                <li>No episodes available for this comic.</li>
+            {% endfor %}
+        </ul>
+        <div class="pagination">
+            {% if previous_page_number %}
+                <a href="?page={{ previous_page_number }}" class="pg_prev">
+                    <em><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="currentColor" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 319 511.61"><path d="M48.92 505.72 5.88 462.68c-7.85-7.85-7.83-20.72 0-28.54l178.35-178.35L5.88 77.44c-7.85-7.85-7.8-20.73 0-28.54L48.92 5.87c7.83-7.82 20.71-7.82 28.54 0l192.25 192.26.37.36 43.04 43.03c7.82 7.84 7.86 20.69 0 28.54l-43.04 43.04-.37.36L77.46 505.72c-7.85 7.86-20.68 7.86-28.54 0z"/></svg></em>
+                </a>
+            {% endif %}
+        
+            {% for num in page_chunks %}
+                {% if num == episodes.number %}
+                    <span class="current-page">{{ num }}</span>
+                {% else %}
+                    <a href="?page={{ num }}" class="page_num">
+                        <span>{{ num }}</span>
+                    </a>
+                {% endif %}
+            {% endfor %}
+        
+            {% if next_page_number %}
+                <a href="?page={{ next_page_number }}" class="pg_next">
+                    <em><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="currentColor" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 319 511.61"><path d="m270.08 5.89 43.04 43.04c7.85 7.86 7.83 20.72 0 28.54L134.77 255.82l178.35 178.35c7.85 7.86 7.8 20.73 0 28.54l-43.04 43.04c-7.83 7.82-20.71 7.82-28.54 0L49.29 313.49l-.37-.36-43.04-43.04c-7.82-7.83-7.86-20.68 0-28.54l43.04-43.04.37-.36L241.54 5.89c7.85-7.85 20.68-7.85 28.54 0z"/></svg></em>
+                </a>
+            {% endif %}
+        </div>
+        
+        
+    </div>
+    <div class="aside_detail">
+        <ul class="grade">
+            <li>
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-eye-fill" viewBox="0 0 16 16" style="color:rgb(144, 61, 216)">
+                    <path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0"/>
+                    <path d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8m8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7"/>
+                  </svg>
+                  <em id="cnt">{{ comic.views }}</em>
+            </li>
+            <li>
+                <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor" class="bi bi-person-fill-check" viewBox="0 0 16 16" style="color:rgb(144, 61, 216)">
+                    <path d="M12.5 16a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7m1.679-4.493-1.335 2.226a.75.75 0 0 1-1.174.144l-.774-.773a.5.5 0 0 1 .708-.708l.547.548 1.17-1.951a.5.5 0 1 1 .858.514M11 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/>
+                    <path d="M2 13c0 1 1 1 1 1h5.256A4.5 4.5 0 0 1 8 12.5a4.5 4.5 0 0 1 1.544-3.393Q8.844 9.002 8 9c-5 0-6 3-6 4"/>
+                  </svg>
+                  <em id="cnt">{{ comic.number_of_saves }}</em>
+            </li>
+            <li>
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-star-fill" viewBox="0 0 16 16" style="color:rgb(144, 61, 216)">
+                    <path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/>
+                </svg>
+                <em id="cnt">{{average}}</em>
+                <a href="#" class="btn_rate2" id="rating-popup-trigger">امتیاز</a>
+                <div id="rating-popup" class="rating2" style="display: none; position: absolute; background: white; border: 1px solid #ccc; padding: 3px; z-index: 1000;">
+                    <div id="rating-content">
+                        {% render_rating_import %}
+                        {% render_rating_info obj=comic request=request settings_slug='default-config' %}
+                        {% render_rating request obj=comic settings_slug='default-config' %}
+                        {% render_rating_script %}
+                        <h6>برای امتیازدهی کلیک کنید</h6>
+                    </div>
+                    <div class="button-container">
+                        <button id="send" class="">ثبت</button>
+                        <button id="close-popup" class="" data-dismiss="modal">لغو</button>
+                    </div>
+                </div>
+                <div id="overlay" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 999;"></div>
+            </li>                               
+        </ul>
+        <p class="day_info">
+            <span class="txt_ico_up {% if comic.status == 'پایان' %}status-end{% else %}status-start{% endif %}">{{ comic.status }}</span>
+        {% if comic.status == 'پایان' %}
+            پایان یافته
+        {% else %}
+            هر {{ comic.day_of_week }}
+        {% endif %}
+        </p>
+        <p class="summary">
+        
+            {{ comic.description }}
+        </p>
+    </div>
+</div>
+<div class="detail_other">
+    <h2>همچنین شاید بپسندید</h2>
+    <ul class="other">
+        {% if related_comics %}
+        {% for related_comic in related_comics %}
+        <li>
+            <a href="{% url 'comic' related_comic.id %}">
+                <div class="other_pic">
+                    <img src="{{ related_comic.image.url }}" alt="{{ related_comic.title }}" width="92px;" height="98px;">
+                </div>
+                <div class="other_info">
+                    <p class="other_title">{{ related_comic.title }}</p>
+                    <p class="other_grade"><span class="other_view"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-eye-fill" viewBox="0 0 16 16" style="color:rgb(144, 61, 216)">
+                        <path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0"/>
+                        <path d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8m8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7"/>
+                      </svg></span>  <em class="other_gradee_num">{{ related_comic.views }}</em></p>  <!-- Adjust as needed -->
+                </div>
+            </a>
+        </li>
+        {% endfor %}
+        {% else %}
+        <p>هیچ کمیکی برای نمایش وجود ندارد.</p>
+        {% endif %}
+        
+    </ul>
+</div>
+            </div>
+        </div>
+    </div>
+
+
+{% include 'footer.html' %}
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const episodeLinks = document.querySelectorAll(".episode_item a");
+
+    episodeLinks.forEach(link => {
+        const episodeId = link.closest(".episode_item").getAttribute("data-episode-id");
+
+        // Highlight if already read
+        if (localStorage.getItem("read_episode_" + episodeId)) {
+            link.closest(".episode_item").classList.add("read");
+        }
+
+        // Mark as read on click
+        link.addEventListener("click", function () {
+            localStorage.setItem("read_episode_" + episodeId, "true");
+        });
+    });
+});
+</script>
+
+{% endblock %}

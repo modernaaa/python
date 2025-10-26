@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="col-md-6 offset-md-3">
+    <h1>ورود</h1>
+    <br>
+
+    <form method="POST" action="{% url 'login' %}">
+        {% csrf_token %}
+        <div class="mb-3">
+            <input type="text" class="form-control" name="phone" placeholder="شماره تلفن خود را وارد کنید" value="{{ phone }}" required>
+            {% if phone_error %}
+                <div class="text-danger">{{ phone_error }}</div>
+            {% endif %}
+        </div>
+        <div class="mb-3">
+            <input type="password" class="form-control" name="password" placeholder="رمز عبور خود را وارد کنید" required>
+            {% if password_error %}
+                <div class="text-danger">{{ password_error }}</div>
+            {% endif %}
+        </div>
+        <br>
+        <button type="submit" class="btn btn-secondary">ورود</button>
+    </form>
+    <br>
+    <p><a class="text-decoration-none" href="{% url 'password_reset' %}">رمز عبور خود را فراموش کرده‌اید؟</a></p>
+    <p class="text-secondary">حساب کاربری ندارید؟
+        <a class="text-decoration-none" href="{% url 'register_phone' %}">ثبت نام کنید</a>
+    </p>
+</div>
+
+
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% block content %}
+{% include 'navbar.html' %}
+
+
+
+
+
+
+
+
+<div id="container" role="main" class="bg">
+    <div id="content">
+        <div class="job-cont">
+            <div class="job-detail">
+
+        <h1>{{ job.title }}</h1>
+        <p class="job-description">{{ job.description }}</p>
+
+        <h2>وظایف</h2>
+        <ul class="job-tasks">
+            {% for tasks in job.tasks.splitlines %}
+                <li>{{ tasks }}</li>
+            {% endfor %}
+        </ul>
+
+        <h2>شرایط</h2>
+        <ul class="job-conditions">
+            {% for condition in job.conditions.splitlines %}
+                <li>{{ condition }}</li>
+            {% endfor %}
+        </ul>
+
+<br><br>
+        <p>اگر شما علاقه‌مند به پیوستن به تیم ما هستید، لطفاً مراحل زیر را دنبال کنید:<br>
+            فایل تست زیر را دانلود کنید.<br>
+            به سوالات موجود در فایل پاسخ دهید.<br>
+            فایل پاسخ خود را بارگذاری کرده و آن را ارسال کنید.<br>
+            <br>
+            <br>
+            ما منتظر دریافت تست‌های شما هستیم و امیدواریم که به زودی شما را در تیم خود ببینیم.
+        </p>
+        <br>   <br>
+        <a href="{{ job.test_file.url }}" class="file-download">دانلود فایل تست</a>
+        <br>
+        <h2 class="upload-text">آپلود پاسخ تست</h2>
+        <form method="post" enctype="multipart/form-data" onsubmit="return validateForm();">
+            {% csrf_token %}
+            <label class="custom-file-upload" id="file-upload-label">
+                انتخاب فایل
+                <input type="file" class="file-upload" name="test_file" id="test_file" onchange="handleFileSelect();" />
+            </label>
+            <div id="error-message" style="color: red; display: none;">لطفاً یک فایل انتخاب کنید.</div>
+            <div class="file-cont" style="display: none;">
+            <div id="file-name" style=" font-weight: bold;"></div> <!-- Element to display the file name -->
+            <button type="button" id="delete-file-button" style="display: none;" onclick="deleteFile();"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-x" viewBox="0 0 16 16">
+                <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708"/>
+              </svg></button></div>
+            <button type="submit" class="submit-button">ارسال</button>
+        </form>
+    </div>
+</div>
+</div>
+</div>
+
+
+{% include 'footer.html' %}
+{% endblock %}

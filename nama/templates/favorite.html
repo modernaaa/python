@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+
+{% block content %}
+{% include 'navbar.html' %}
+<div id="container" role="main" class="bg">
+    <div id="content">
+        <div class="snb_wrap my">
+            <div class="snb_inner">
+                <ul class="snb" aria-label="My page">
+
+                    <li class="on">
+                        <a href="{% url 'favorite' %}" aria-current="page">
+                            دنبال شده
+                        </a>
+                    </li>
+                    <!-- <li>
+                        <a href="">
+                            حساب کاربری
+                        </a>
+                    </li> -->
+
+                </ul>
+            </div>
+        </div>
+        <h2 class="blind">دنبال شده</h2>
+        <div class="card_wrap _card_wrap my NE=a:myf" id="_favoriteList">
+            <div class="sub_title_wrap" id="_webtoonListTitle">
+            
+                <h3 class="sub_title">مجموعه ها</h3>
+            
+            
+            
+
+            
+            </div>
+
+            
+            <div class="card_nodata _card_nodata" style="display: none;">
+                <span class="ico_empty_fav">No subscriptions</span>
+                <h3>No subscriptions.</h3><p class="dsc v2">You haven’t subscribed to any series.</p><p class="dsc">Subscribe to your favorite series.<br>For every series subscribed to your list, we’ll notify you<br>whenever new episodes are updated.</p>
+            </div>
+
+        
+            <ul class="card_lst my _card_list" id="_webtoonList">
+                {% for comic in saved_comics %}
+            <li>
+                <a href="{% url 'comic' comic.id %}" class="card_item NPI=a:list,i={{ comic.id }},g:en_en">
+                    <img src="{{ comic.image.url }}" width="210" height="210" alt="{{ comic.title }}">
+                    <div class="info">
+                        <p class="subj">{{ comic.title }}</p>
+                        <p class="icon_area"></p>
+                    </div>
+                    <span class="update">
+                        {% if comic.jalali_latest_episode_date %}
+                        به‌روزرسانی شده<br>{{ comic.jalali_latest_episode_date }}
+                    {% else %}
+                        به‌روزرسانی نشده
+                    {% endif %}
+                    </span>
+                    <span class="chk_border"></span>
+                </a>
+            </li>
+            {% empty %}
+            <li>هیچ مجموعه ای را دنبال نکرده اید.</li>
+            {% endfor %}
+            </ul>
+        
+
+    
+            
+        </div>
+    </div>
+</div>
+{% include 'footer.html' %}
+{% endblock %}

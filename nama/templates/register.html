@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="col-md-6 offset-md-3">
+    <h1>ثبت نام</h1>
+    <br>
+    <form method="POST" action="{% url 'register' %}">
+        {% csrf_token %}
+        {{ form.non_field_errors }} <!-- Display non-field errors -->
+        
+        {% for field in form %}
+            <div class="form-group">
+                {{ field.label_tag }}
+                {{ field }} <!-- The input field -->
+                {% if field.errors %}
+                    <div class="text-primary">{{ field.errors|join:"<br> " }}</div> <!-- Join error messages -->
+                {% endif %}
+            </div>
+        {% endfor %}
+        
+        <br>
+        <button type="submit" class="btn btn-secondary">ثبت نام</button>
+    </form>
+</div>
+
+{% endblock %}
